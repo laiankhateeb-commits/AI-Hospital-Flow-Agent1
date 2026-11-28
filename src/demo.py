@@ -1,3 +1,4 @@
+
 import json
 
 from src.agent import HospitalFlowAgent
@@ -16,8 +17,8 @@ def successful_run():
     agent = HospitalFlowAgent(tools=tools)
 
     result = agent.run(
-        "success_demo",
-        "The clinic is busy. Find a possible patient transfer.",
+        conversation_id="success_demo",
+        manager_request="The clinic is busy. Find a possible patient transfer.",
         human_approval=True
     )
 
@@ -26,15 +27,13 @@ def successful_run():
 
 def temporary_failure_run():
     tools = ClinicTools()
-
-    # Simulate one temporary failure in the transfer tool.
     tools.inject_temporary_failure("reassign_patient")
 
     agent = HospitalFlowAgent(tools=tools)
 
     result = agent.run(
-        "failure_demo",
-        "The clinic is busy. Find a possible patient transfer.",
+        conversation_id="failure_demo",
+        manager_request="The clinic is busy. Find a possible patient transfer.",
         human_approval=True
     )
 
@@ -48,3 +47,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
