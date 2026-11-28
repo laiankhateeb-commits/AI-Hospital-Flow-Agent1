@@ -1,4 +1,6 @@
+
 from dataclasses import dataclass, field
+from typing import Optional
 
 
 @dataclass
@@ -7,7 +9,7 @@ class ConversationState:
     status: str = "started"
     history: list = field(default_factory=list)
     decision_log: list = field(default_factory=list)
-    pending_proposal: dict | None = None
+    pending_proposal: Optional[dict] = None
 
 
 class StateManager:
@@ -15,7 +17,7 @@ class StateManager:
         self.conversations = {}
 
     def get_state(self, conversation_id):
-        if not conversation_id:
+        if not isinstance(conversation_id, str) or not conversation_id.strip():
             raise ValueError("Conversation ID is required")
 
         if conversation_id not in self.conversations:
@@ -37,6 +39,10 @@ class StateManager:
         state = self.get_state(conversation_id)
         state.pending_proposal = proposal
         state.status = "waiting_for_approval"
+
+    def clear_proposal(self, conversation_id):
+        state = self.get_state(conversation_id)
+        state.pending_proposal = None
 
     def compact_context(self, conversation_id):
         state = self.get_state(conversation_id)
