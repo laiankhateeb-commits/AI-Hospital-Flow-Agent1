@@ -1,0 +1,56 @@
+{
+  "trace_type": "successful_run",
+  "conversation_id": "success_demo",
+  "manager_request": "The clinic is busy. Find a possible patient transfer.",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_clinic_state",
+      "status": "success"
+    },
+    {
+      "step": 2,
+      "tool": "estimate_load",
+      "doctor_id": "D1",
+      "status": "success",
+      "estimated_load_minutes": 60
+    },
+    {
+      "step": 3,
+      "tool": "estimate_load",
+      "doctor_id": "D2",
+      "status": "success",
+      "estimated_load_minutes": 20
+    },
+    {
+      "step": 4,
+      "tool": "estimate_load",
+      "doctor_id": "D3",
+      "status": "success",
+      "estimated_load_minutes": 40
+    },
+    {
+      "step": 5,
+      "tool": "check_eligibility",
+      "patient_id": "P1",
+      "target_doctor_id": "D2",
+      "eligible": true
+    },
+    {
+      "step": 6,
+      "tool": "reassign_patient",
+      "patient_id": "P1",
+      "target_doctor_id": "D2",
+      "human_approval": true,
+      "status": "success"
+    },
+    {
+      "step": 7,
+      "tool": "notify_patient",
+      "patient_id": "P1",
+      "status": "simulated"
+    }
+  ],
+  "final_status": "completed",
+  "tool_calls": 7
+}
