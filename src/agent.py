@@ -1,3 +1,4 @@
+
 from src.tools import ClinicTools, TemporaryToolError
 from src.state import StateManager
 
@@ -8,16 +9,14 @@ MAX_WRITE_RETRIES = 1
 
 class MockDecisionModel:
     """
-    A deterministic model simulation.
-    It interprets the manager's request and selects a possible action.
-    It is not a real LLM.
+    Deterministic decision simulation.
+    This is not a real LLM.
     """
 
     def decide(self, manager_request, clinic_state, load_results, tools):
         if not isinstance(manager_request, str) or not manager_request.strip():
             raise ValueError("Manager request cannot be empty")
 
-        # Select the doctor with the highest estimated workload.
         busiest = max(
             load_results,
             key=lambda item: item["estimated_load_minutes"]
@@ -30,7 +29,6 @@ class MockDecisionModel:
             if doctor["doctor_id"] == source_doctor_id
         )
 
-        # Find a patient belonging to the busiest doctor.
         patient_ids = source_doctor["waiting_patients"]
 
         if not patient_ids:
@@ -46,7 +44,6 @@ class MockDecisionModel:
             patient["visit_type"]
         )
 
-        # Find another doctor with the same specialty and available capacity.
         alternatives = []
 
         for doctor_id, doctor in tools.doctors.items():
@@ -73,7 +70,6 @@ class MockDecisionModel:
                 "reason": "No eligible doctor has available capacity"
             }
 
-        # Choose the eligible doctor with the smallest waiting list.
         target = min(
             alternatives,
             key=lambda item: item["waiting_count"]
@@ -100,10 +96,7 @@ class HospitalFlowAgent:
     def _record_tool(self, conversation_id, tool_name, result):
         self.state_manager.add_history(
             conversation_id,
-            {
-                "tool": tool_name,
-                "result": result
-            }
+            {"tool": tool_name, "result": result}
         )
 
     def _call_read_tool(self, conversation_id, tool_name, function, *args):
@@ -112,11 +105,7 @@ class HospitalFlowAgent:
         return result
 
     def _call_write_tool(
-        self,
-        conversation_id,
-        tool_name,
-        function,
-        *args
+        self, conversation_id, tool_name, function, *args
     ):
         attempts = 0
 
@@ -129,12 +118,10 @@ class HospitalFlowAgent:
             except TemporaryToolError:
                 if attempts >= MAX_WRITE_RETRIES:
                     raise
-
                 attempts += 1
 
     def run(self, conversation_id, manager_request, human_approval=False):
         tool_calls = 0
-
         state = self.state_manager.get_state(conversation_id)
 
         self.state_manager.add_history(
@@ -142,8 +129,18 @@ class HospitalFlowAgent:
             {"manager_request": manager_request}
         )
 
+        if not isinstance(manager_request, str) or not manager_request.strip():
+            state.status = "invalid_request"
+            return {
+                "status": "invalid_request",
+                "error": "Manager request cannot be empty",
+                "tool_calls": tool_calls
+            }
+
         try:
-            # Step 1: Get clinic status.
+            if tool_calls >= MAX_TOOL_CALLS:
+                return {"status": "tool_limit_reached", "tool_calls": tool_calls}
+
             clinic_state = self._call_read_tool(
                 conversation_id,
                 "get_clinic_state",
@@ -152,12 +149,15 @@ class HospitalFlowAgent:
             )
             tool_calls += 1
 
-            # Step 2: Estimate workload for each doctor.
             load_results = []
 
             for doctor in clinic_state["doctors"]:
                 if tool_calls >= MAX_TOOL_CALLS:
-                    break
+                    state.status = "tool_limit_reached"
+                    return {
+                        "status": "tool_limit_reached",
+                        "tool_calls": tool_calls
+                    }
 
                 load = self._call_read_tool(
                     conversation_id,
@@ -169,13 +169,6 @@ class HospitalFlowAgent:
                 load_results.append(load)
                 tool_calls += 1
 
-            if len(load_results) != len(clinic_state["doctors"]):
-                return {
-                    "status": "tool_limit_reached",
-                    "tool_calls": tool_calls
-                }
-
-            # Step 3: Ask the decision model to propose an action.
             decision = self.model.decide(
                 manager_request,
                 clinic_state,
@@ -190,14 +183,19 @@ class HospitalFlowAgent:
 
             if decision["action"] == "no_action":
                 state.status = "completed"
-
                 return {
                     "status": "no_action",
                     "decision": decision,
                     "tool_calls": tool_calls
                 }
 
-            # Step 4: Check patient eligibility.
+            if tool_calls >= MAX_TOOL_CALLS:
+                state.status = "tool_limit_reached"
+                return {
+                    "status": "tool_limit_reached",
+                    "tool_calls": tool_calls
+                }
+
             eligibility = self._call_read_tool(
                 conversation_id,
                 "check_eligibility",
@@ -209,7 +207,6 @@ class HospitalFlowAgent:
 
             if not eligibility["eligible"]:
                 state.status = "rejected"
-
                 return {
                     "status": "rejected",
                     "reason": eligibility["reason"],
@@ -228,15 +225,21 @@ class HospitalFlowAgent:
                 proposal
             )
 
-            # Step 5: Wait for human approval.
             if human_approval is not True:
+                state.status = "waiting_for_approval"
                 return {
                     "status": "waiting_for_approval",
                     "proposal": proposal,
                     "tool_calls": tool_calls
                 }
 
-            # Step 6: Transfer patient after approval.
+            if tool_calls >= MAX_TOOL_CALLS:
+                state.status = "tool_limit_reached"
+                return {
+                    "status": "tool_limit_reached",
+                    "tool_calls": tool_calls
+                }
+
             transfer = self._call_write_tool(
                 conversation_id,
                 "reassign_patient",
@@ -249,23 +252,39 @@ class HospitalFlowAgent:
 
             if not transfer["success"]:
                 state.status = "transfer_failed"
-
                 return {
                     "status": "transfer_failed",
                     "result": transfer,
                     "tool_calls": tool_calls
                 }
 
-            # Step 7: Send simulated notification.
-            notification = self._call_write_tool(
-                conversation_id,
-                "notify_patient",
-                self.tools.notify_patient,
-                decision["patient_id"],
-                "Your appointment has been reassigned.",
-                True
-            )
-            tool_calls += 1
+            if tool_calls >= MAX_TOOL_CALLS:
+                state.status = "transfer_completed_notification_pending"
+                return {
+                    "status": "transfer_completed_notification_pending",
+                    "transfer": transfer,
+                    "tool_calls": tool_calls
+                }
+
+            try:
+                notification = self._call_write_tool(
+                    conversation_id,
+                    "notify_patient",
+                    self.tools.notify_patient,
+                    decision["patient_id"],
+                    "Your appointment has been reassigned.",
+                    True
+                )
+                tool_calls += 1
+
+            except TemporaryToolError as error:
+                state.status = "transfer_completed_notification_failed"
+                return {
+                    "status": "transfer_completed_notification_failed",
+                    "transfer": transfer,
+                    "error": str(error),
+                    "tool_calls": tool_calls
+                }
 
             state.status = "completed"
             state.pending_proposal = None
@@ -279,9 +298,9 @@ class HospitalFlowAgent:
 
         except TemporaryToolError as error:
             state.status = "temporary_failure"
-
             return {
                 "status": "temporary_failure",
                 "error": str(error),
                 "tool_calls": tool_calls
             }
+
