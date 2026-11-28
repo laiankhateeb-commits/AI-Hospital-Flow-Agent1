@@ -57,6 +57,13 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
+## Google Colab Notebook
+
+Open the project notebook in Google Colab:
+
+[Open in Colab](https://colab.research.google.com/github/laiankhateeb-commits/AI-Hospital-Flow-Agent1/blob/main/notebooks/hospital_flow_demo1.ipynb)
+
+
 ## Run Tests
 
 ```bash
