@@ -1,0 +1,57 @@
+{
+  "trace_type": "temporary_failure_with_retry",
+  "conversation_id": "failure_demo",
+  "manager_request": "Find a possible patient transfer.",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_clinic_state",
+      "status": "success"
+    },
+    {
+      "step": 2,
+      "tool": "estimate_load",
+      "doctor_id": "D1",
+      "status": "success"
+    },
+    {
+      "step": 3,
+      "tool": "estimate_load",
+      "doctor_id": "D2",
+      "status": "success"
+    },
+    {
+      "step": 4,
+      "tool": "estimate_load",
+      "doctor_id": "D3",
+      "status": "success"
+    },
+    {
+      "step": 5,
+      "tool": "check_eligibility",
+      "patient_id": "P1",
+      "target_doctor_id": "D2",
+      "eligible": true
+    },
+    {
+      "step": 6,
+      "tool": "reassign_patient",
+      "attempt": 1,
+      "status": "temporary_failure"
+    },
+    {
+      "step": 7,
+      "tool": "reassign_patient",
+      "attempt": 2,
+      "status": "success"
+    },
+    {
+      "step": 8,
+      "tool": "notify_patient",
+      "patient_id": "P1",
+      "status": "simulated"
+    }
+  ],
+  "final_status": "completed",
+  "retry_count": 1
+}
