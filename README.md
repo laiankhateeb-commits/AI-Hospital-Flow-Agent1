@@ -2,60 +2,107 @@
 # AI Hospital Flow Agent
 
 ## Project Overview
-AI Hospital Flow Agent is an educational simulation that helps a clinic manager monitor doctor workload and suggest patient transfers between doctors of the same specialty.
+
+AI Hospital Flow Agent is an educational simulation that helps a clinic manager monitor doctor workloads and suggest patient transfers between doctors of the same specialty.
 
 The system uses synthetic data only.
 
 ## Main Features
-- View clinic status.
-- Estimate doctor workload.
-- Check patient eligibility.
-- Suggest patient transfers.
-- Require human approval before transferring.
+
+- View the current clinic status.
+- Estimate doctor workloads.
+- Check patient transfer eligibility.
+- Suggest possible patient transfers.
+- Require explicit human approval before transferring a patient.
 - Simulate patient notifications.
 - Maintain separate state for each conversation.
+- Handle temporary tool failures using a retry mechanism.
 
 ## Tools
-1. get_clinic_state
-2. estimate_load
-3. check_eligibility
-4. reassign_patient
-5. notify_patient
+
+1. `get_clinic_state`
+2. `estimate_load`
+3. `check_eligibility`
+4. `reassign_patient`
+5. `notify_patient`
 
 ## Safety Rules
+
 - No real patient data is used.
-- No transfer without human approval.
-- No transfer without an eligibility check.
-- Notifications are simulated only.
-- Patients are transferred only between doctors of the same specialty.
+- No patient transfer occurs without human approval.
+- Patient eligibility must be checked before a transfer.
+- Transfers are allowed only between doctors of the same specialty.
+- Notifications are simulated and are not sent to real patients.
 
 ## Technologies
-- Python
+
+- Python 3.10+
 - Pytest
 - Google Colab
 - GitHub
 
 ## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/laiankhateeb-commits/AI-Hospital-Flow-Agent1.git
+cd AI-Hospital-Flow-Agent1
+```
+
+Install dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ## Run Tests
+
 ```bash
 python -m pytest -q
 ```
 
+## Run the Demo
+
+```bash
+python -m src.demo
+```
+
+## Google Colab Notebook
+
+[Open the project notebook in Google Colab](https://colab.research.google.com/github/laiankhateeb-commits/AI-Hospital-Flow-Agent1/blob/main/notebooks/hospital_flow_demo.ipynb)
+
 ## Project Structure
+
 ```text
-AI-Hospital-Flow-Agent/
+AI-Hospital-Flow-Agent1/
 ├── README.md
 ├── requirements.txt
 ├── pytest.ini
 ├── src/
+│   ├── __init__.py
+│   ├── agent.py
+│   ├── demo.py
+│   ├── state.py
+│   └── tools.py
 ├── tests/
+│   ├── test_agent.py
+│   ├── test_state.py
+│   └── test_tools.py
 ├── docs/
-└── notebooks/
+│   ├── ai_usage.md
+│   └── milestone1.md
+├── notebooks/
+│   └── hospital_flow_demo.ipynb
+└── traces/
+    ├── successful_run.json
+    └── temporary_failure_run.json
 ```
 
-## Important Note
-This project is a university educational simulation and is not intended for real clinical use.
+## Limitations
+
+- The decision component currently uses a deterministic mock model, not a real language model (LLM).
+- The clinic and patient data is synthetic.
+- Notifications are simulated and are not sent to real patients.
+- The project is an educational prototype and is not intended for real clinical decisions or hospital operations.
+
