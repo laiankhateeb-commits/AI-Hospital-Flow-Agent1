@@ -1,4 +1,5 @@
 
+
 # AI Hospital Flow Agent
 
 ## Project Overview
@@ -70,7 +71,7 @@ python -m src.demo
 
 ## Google Colab Notebook
 
-[Open the project notebook in Google Colab](https://colab.research.google.com/github/laiankhateeb-commits/AI-Hospital-Flow-Agent1/blob/main/notebooks/hospital_flow_demo.ipynb)
+[Open the project notebook in Google Colab](https://colab.research.google.com/github/laiankhateeb-commits/AI-Hospital-Flow-Agent1/blob/main/notebooks/hospital_flow_demo1.ipynb)
 
 ## Project Structure
 
@@ -93,7 +94,7 @@ AI-Hospital-Flow-Agent1/
 │   ├── ai_usage.md
 │   └── milestone1.md
 ├── notebooks/
-│   └── hospital_flow_demo.ipynb
+│   └── hospital_flow_demo1.ipynb
 └── traces/
     ├── successful_run.json
     └── temporary_failure_run.json
@@ -101,8 +102,8 @@ AI-Hospital-Flow-Agent1/
 
 ## Limitations
 
-- The decision component currently uses a deterministic mock model, not a real language model (LLM).
+- The decision component uses a deterministic mock model, not a real language model (LLM).
+- The model does not interpret manager requests using natural language understanding.
 - The clinic and patient data is synthetic.
 - Notifications are simulated and are not sent to real patients.
 - The project is an educational prototype and is not intended for real clinical decisions or hospital operations.
-
