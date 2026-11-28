@@ -1,43 +1,41 @@
 # AI Usage Appendix
 
-## Purpose
+## 1. Purpose
 
-AI assistance was used during the development of the AI Hospital Flow Agent educational project.
+AI assistance was used during the development of the AI Hospital Flow Agent educational project to support planning, implementation, testing preparation, and documentation.
 
-## AI Tool
+## 2. AI Tool
 
 - Tool: ChatGPT
 - Model: GPT-6
 - Date: 28 November 2026
-- Purpose: Assistance with project structure, Python implementation, test design, and documentation.
+- Purpose: Assistance with project architecture, Python code, test design, notebook preparation, and documentation.
 
-## Prompts and Tasks
+## 3. Prompts and Tasks
 
-The assistance included requests to:
+AI assistance was used for the following tasks:
 
-1. Design a project structure for a simulated hospital flow agent.
-2. Implement Python tools for clinic state, workload estimation, eligibility checking, patient reassignment, and simulated notification.
+1. Design the project structure for an AI-based clinic flow simulation.
+2. Develop Python tools for retrieving clinic information, estimating doctor workloads, checking patient eligibility, reassigning patients, and simulating notifications.
 3. Design conversation state and memory management.
-4. Implement an agent execution flow with human approval.
-5. Create Pytest tests for valid inputs, invalid inputs, and temporary failures.
-6. Prepare project documentation.
+4. Develop an agent workflow with human approval before patient transfers.
+5. Prepare Pytest tests for valid inputs, invalid inputs, temporary failures, and agent behavior.
+6. Prepare execution traces and a Google Colab demonstration notebook.
+7. Draft and improve the README, milestone documentation, and AI usage appendix.
 
-## Incorporated Work
+## 4. AI-Assisted Work Incorporated into the Project
 
-AI-assisted suggestions were used as a starting point for:
-- Python file structure.
-- Tool implementation.
-- State management.
-- Agent workflow.
-- Unit tests.
-- Documentation.
+AI-generated suggestions and code were used as a starting point for:
 
-## Human Review and Changes
+- Project structure and file organization.
+- Python tools and agent implementation.
+- Conversation state management.
+- Automated test files.
+- Demonstration notebook.
+- Project documentation.
 
-The project code must be reviewed, understood, tested, and modified by the students.
+The generated content was reviewed and adjusted during project preparation.
 
-The students are responsible for verifying the implementation and documenting any changes made.
+## 5. Human Review and Responsibility
 
-## Important Disclosure
-
-The current decision component is a deterministic mock model. It is not a real LLM integration.
+The students are responsible for reviewing the
