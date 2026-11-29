@@ -1,5 +1,4 @@
 
-
 # AI Hospital Flow Agent
 
 ## Project Overview
@@ -18,6 +17,7 @@ The system uses synthetic data only.
 - Simulate patient notifications.
 - Maintain separate state for each conversation.
 - Handle temporary tool failures using a retry mechanism.
+- Compare full conversation history with compact context.
 
 ## Tools
 
@@ -63,11 +63,10 @@ Open the project notebook in Google Colab:
 
 [Open in Colab](https://colab.research.google.com/github/laiankhateeb-commits/AI-Hospital-Flow-Agent1/blob/main/notebooks/hospital_flow_demo1.ipynb)
 
-
 ## Run Tests
 
 ```bash
-python -m pytest -q
+python -m pytest -v
 ```
 
 ## Run the Demo
@@ -76,9 +75,11 @@ python -m pytest -q
 python -m src.demo
 ```
 
-## Google Colab Notebook
+## Run Context Comparison
 
-[Open the project notebook in Google Colab](https://colab.research.google.com/github/laiankhateeb-commits/AI-Hospital-Flow-Agent1/blob/main/notebooks/hospital_flow_demo1.ipynb)
+```bash
+python -m src.context_comparison
+```
 
 ## Project Structure
 
@@ -90,6 +91,7 @@ AI-Hospital-Flow-Agent1/
 ├── src/
 │   ├── __init__.py
 │   ├── agent.py
+│   ├── context_comparison.py
 │   ├── demo.py
 │   ├── state.py
 │   └── tools.py
@@ -114,3 +116,4 @@ AI-Hospital-Flow-Agent1/
 - The clinic and patient data is synthetic.
 - Notifications are simulated and are not sent to real patients.
 - The project is an educational prototype and is not intended for real clinical decisions or hospital operations.
+
