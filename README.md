@@ -1,4 +1,3 @@
-
 # AI Hospital Flow Agent
 
 ## Project Overview
@@ -101,22 +100,27 @@ AI-Hospital-Flow-Agent1/
 │   └── test_tools.py
 ├── docs/
 │   ├── ai_usage.md
-│   └── milestone1.md
-├── notebooks/
-│   └── hospital_flow_demo1.ipynb
-└── docs/traces/
-    ├── successful_run.json
-    └── temporary_failure_run.json
+│   ├── milestone1.md
+│   ├── tool_contracts.md
+│   └── traces/
+│       ├── successful_run.json
+│       └── temporary_failure_run.json
+└── notebooks/
+    └── hospital_flow_demo1.ipynb
 ```
 
 ## Limitations
 
 - Default mode uses a deterministic mock; optional live mode uses an OpenAI JSON decision adapter.
 - The mock does not interpret natural language; live mode requires an API key and has not been verified.
-- The clinic and patient data is synthetic.
+- Clinic and patient data are synthetic.
 - Notifications are simulated and are not sent to real patients.
 - The project is an educational prototype and is not intended for real clinical decisions or hospital operations.
 
+## Optional Live Mode
 
-## Optional live mode
-Set `OPENAI_API_KEY` in the environment or Colab Secrets; optionally set `OPENAI_MODEL` (default `gpt-4o-mini`). Never commit keys. The demo simulates manager approval after a proposal; application callers must explicitly approve the proposal ID. Maximum 10 external tool attempts per proposal lifecycle, including retries. Each agent tool attempt has a five-second timeout. Timed-out writes are not automatically retried because their outcome may be unknown. The timeout does not roll back completed side effects.
+Set `OPENAI_API_KEY` in the environment or Colab Secrets. Optionally set `OPENAI_MODEL` (default: `gpt-4o-mini`). Never commit API keys.
+
+The demo simulates manager approval after a proposal; application callers must explicitly approve the proposal ID.
+
+The current implementation allows a maximum of ten external tool attempts per lifecycle, including retries. Each agent tool attempt has a five-second timeout on supported Unix main-thread execution. Timed-out writes are not automatically retried because their outcome may be unknown. A timeout does not roll back completed side effects.
