@@ -3,57 +3,61 @@
 
 **Team:** Rawnaq Maghamsi and Laian Khateeb
 
-## Decision and outcome
+## 1. Execution Decision and Outcome
 
-Synthetic clinic workload balancing. The manager requests a plan; the agent retrieves clinic state and estimates loads. The deterministic mock proposes a transfer that reduces the busiest doctor's load or no action.
+The project simulates clinic workload balancing using synthetic data. The agent retrieves clinic state and estimates doctor workloads. The deterministic mock model proposes a patient transfer when it can reduce workload imbalance; otherwise, it recommends no action.
 
-The optional live LLM interprets manager constraints and compact conversation context and proposes JSON. Code independently validates identifiers, specialty and source. The manager must approve the pending proposal ID in the same conversation before a write.
+An optional live LLM interprets the manager's request and compact conversation context and returns a structured JSON proposal. The code independently validates the proposal, including patient and doctor identifiers, specialty compatibility and source doctor. The manager must explicitly approve the proposal ID in the same conversation before any transfer occurs. Appointment status, eligibility and target capacity are checked again before execution.
 
-Appointment state, eligibility and capacity are checked before transfer. Notification and demo approval are simulated.
+The system simulates patient notifications and approval. The model proposes actions, but the application validates and controls tool execution.
 
-## State and memory
+## 2. State and Memory
 
-Each conversation has an ID, status, history, decision log, pending proposal and tool-attempt counter. Separate histories prevent mixing requests while clinic state is shared.
+Each conversation has a separate state containing:
+- Conversation ID and status.
+- Message history and decision log.
+- Pending transfer proposal.
+- Tool-attempt counter.
 
-Full context retains history; compact context retains five recent decisions and the pending proposal. Snapshots prevent accidental mutation.
+Separate conversation states prevent information from different manager requests from mixing, while clinic data remains shared because all conversations refer to the same clinic. Deep-copy snapshots protect stored state from accidental modification.
 
-At most ten external tool attempts per lifecycle; writes retry once on temporary failure. The agent stops on no action, rejection, invalid input, failure, budget exhaustion or completion, and suspends while awaiting approval.
+Full context includes the complete history and decision log. Compact context includes the pending proposal and the five most recent decisions, reducing context size while potentially losing older information.
 
-## Context comparison
+The agent allows up to ten external tool attempts per lifecycle, retries temporary write failures once, and stops on completion, rejection, failure, no action or budget exhaustion. It waits for explicit approval before executing a proposed transfer.
 
-Question: Which patient was initially considered for transfer? Expected answer: P1.
+## 3. Context Comparison
 
-This is a deterministic mock retrieval experiment, not a live LLM benchmark.
+Question: Which patient was initially considered for transfer?
+
+Expected answer: P1. This deterministic mock experiment compares retrieved context; it is not a live LLM benchmark.
 
 | Context | Characters | Answer | Correct |
 |---|---:|---|---|
 | Full | 621 | P1 | Yes |
 | Compact | 410 | Not available | No |
 
-Compact context saves approximately 34% of characters but loses the initial candidate fact.
+Compact context reduces the size by approximately 34%, but loses the initial candidate information.
 
-## Verification and limitations
+## 4. Verification and Limitations
 
-The initial revision passed 38 automated tests locally and in Google Colab. After adding three timeout tests, the updated revision passed 41 automated tests in Google Colab on 30 November 2026.
+The initial revision passed 38 automated tests. After adding three timeout tests, the updated project passed **41 automated tests in Google Colab on 30 November 2026**.
 
-The Colab demonstration verified conversation isolation, context comparison, simulated human approval, patient reassignment and recovery from a temporary tool failure through retry.
+The Colab demonstration verified conversation isolation, context comparison, human approval, patient reassignment and recovery from a temporary tool failure. The successful scenario used eight tool calls; the temporary-failure scenario used nine, including one retry. All eight notebook code cells were executed successfully. Execution traces are stored in `docs/traces/`.
 
-The successful demonstration completed using eight tool calls. The temporary failure scenario completed using nine tool calls, including one retry.
+Live API execution has not been verified because no API key was available. The five-second per-tool timeout is supported on Unix main-thread execution; the live HTTP request has a 30-second timeout. Timed-out writes are not automatically retried because their outcome may be uncertain.
 
-All eight notebook code cells were executed successfully. Execution traces are available in `docs/traces/`. Notebook outputs were saved to GitHub.
+The project uses synthetic data, simulated notifications, in-memory state and sequential execution. It does not provide real authentication or durable transactions and is not intended for clinical use.
 
-Live API execution remains unverified because no API key is available. The agent enforces a five-second per-tool timeout on Unix main-thread execution, including Colab subprocesses. Timeout stops the run; uncertain writes are not retried and require reconciliation. The live HTTP socket timeout is 30 seconds.
+## 5. Contributions and Responsibility
 
-The project uses synthetic data, simulated notifications, in-memory state and sequential execution only. It has no real authentication or durable transactions and is not intended for clinical use.
-
-## Contributions and Responsibility
-
-- **Rawnaq Maghamsi:** Collaborative project design, development, implementation, testing and documentation.
-- **Laian Khateeb:** Collaborative project design, development, implementation, testing and documentation; additionally initiated the Google Colab work and managed the GitHub repository.
+| Team member | Contributions |
+|---|---|
+| Rawnaq Maghamsi | Collaborative project design, development, implementation, testing and documentation. |
+| Laian Khateeb | Collaborative project design, development, implementation, testing and documentation; additionally initiated Google Colab work and managed the GitHub repository. |
 
 Both team members participated in the project and reviewed the implementation.
 
 ## Project Links
 
-- **GitHub Repository:** [AI-Hospital-Flow-Agent1](https://github.com/laiankhateeb-commits/AI-Hospital-Flow-Agent1/tree/main)
-- **Google Colab Notebook:** [Open Notebook](https://colab.research.google.com/drive/17aY-KQ5iJieLyWmMKpWZgQpabm06JCVC#scrollTo=12Kik6WQtLIY)
+- **GitHub Repository:** https://github.com/laiankhateeb-commits/AI-Hospital-Flow-Agent1
+- **Google Colab Notebook:** https://colab.research.google.com/github/laiankhateeb-
