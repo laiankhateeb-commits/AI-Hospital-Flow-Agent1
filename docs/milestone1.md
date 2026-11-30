@@ -38,6 +38,8 @@ The initial revision passed 38 automated tests locally and in Google Colab. Afte
 
 The Colab demonstration verified conversation isolation, context comparison, simulated human approval, patient reassignment and recovery from a temporary tool failure through retry.
 
+The successful demonstration completed using eight tool calls. The temporary failure scenario completed using nine tool calls, including one retry.
+
 All eight notebook code cells were executed successfully. Execution traces are available in `docs/traces/`. Notebook outputs were saved to GitHub.
 
 Live API execution remains unverified because no API key is available. The agent enforces a five-second per-tool timeout on Unix main-thread execution, including Colab subprocesses. Timeout stops the run; uncertain writes are not retried and require reconciliation. The live HTTP socket timeout is 30 seconds.
