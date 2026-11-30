@@ -1,6 +1,6 @@
 # AI Usage Appendix — AI Hospital Flow Agent
 
-**Team:** Rawnaq Maghamsi and Lian Khatib
+**Team:** Rawnaq Maghamsi and Laian khateeb
 
 ## Tools, dates and purpose
 ChatGPT GPT-6 (team-reported, 28 November 2026): architecture, Python tools, state, tests, notebook and documentation.
@@ -28,6 +28,6 @@ The project uses synthetic data and simulated notifications only. It is not inte
 
 ## Contributions and responsibility
 - **Rawnaq Maghamsi:** Agent design, testing and documentation.
-- **Lian Khatib:** Code implementation, testing, Colab and GitHub.
+- **Laian khateeb:** Code implementation, testing, Colab and GitHub.
 
 Both students retain responsibility for reviewing, understanding and validating all submitted work. AI-generated output may contain errors. The original reported model and date should be confirmed before submission.
