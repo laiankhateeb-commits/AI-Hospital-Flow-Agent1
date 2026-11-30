@@ -37,7 +37,7 @@ The system uses synthetic data only.
 
 ## Technologies
 
-- Python 3.10+
+- Python 3.10+ on Unix/Linux (main-thread execution for tool timeouts)
 - Pytest
 - Google Colab
 - GitHub
@@ -119,4 +119,4 @@ AI-Hospital-Flow-Agent1/
 
 
 ## Optional live mode
-Set `OPENAI_API_KEY` in the environment or Colab Secrets; optionally set `OPENAI_MODEL` (default `gpt-4o-mini`). Never commit keys. The demo simulates manager approval after a proposal; application callers must explicitly approve the proposal ID. Maximum 10 external tool attempts per proposal lifecycle, including retries.
+Set `OPENAI_API_KEY` in the environment or Colab Secrets; optionally set `OPENAI_MODEL` (default `gpt-4o-mini`). Never commit keys. The demo simulates manager approval after a proposal; application callers must explicitly approve the proposal ID. Maximum 10 external tool attempts per proposal lifecycle, including retries. Each agent tool attempt has a five-second timeout. Timed-out writes are not automatically retried because their outcome may be unknown. The timeout does not roll back completed side effects.
