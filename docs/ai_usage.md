@@ -22,7 +22,7 @@ The pre-timeout revision passed all 38 automated tests locally and in Google Col
 The team verified the mock demonstration, temporary failure recovery, simulated approval, patient reassignment, context comparison and conversation isolation. The notebook and execution outputs were saved to the project repository on GitHub.
 
 ## Limitations
-Live API execution remains unverified because no API key is available. AI added a five-second Unix main-thread tool timeout, timeout history, and conservative handling of uncertain writes. AI corrected misplaced timeout tests and a syntax error directly in GitHub. Three new tests are present; the expected 41-test suite awaits execution.
+Live API execution remains unverified because no API key is available. AI added a five-second Unix main-thread tool timeout, timeout history, and conservative handling of uncertain writes. AI corrected misplaced timeout tests and a syntax error directly in GitHub. On 30 November 2026, the team confirmed that all 41 tests passed in Google Colab, including the three new timeout tests.
 
 The project uses synthetic data and simulated notifications only. It is not intended for real clinical use.
 
