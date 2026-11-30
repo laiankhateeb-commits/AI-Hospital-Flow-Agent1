@@ -23,7 +23,7 @@ The pre-timeout revision passed all 38 automated tests locally and in Google Col
 
 The Colab demonstration verified conversation isolation, context comparison, simulated human approval, patient reassignment and recovery from a temporary tool failure through retry. Execution traces are available in `docs/traces`. Notebook outputs were saved to GitHub.
 
-Live API execution remains unverified because no API key is available. The agent now enforces a five-second per-tool timeout on Unix main-thread execution (including Colab subprocesses). Timeout stops the run; uncertain writes are not retried and require reconciliation. Three new timeout tests bring the expected suite to 41; the updated suite has not yet been rerun. The live HTTP socket timeout is 30 seconds.
+Live API execution remains unverified because no API key is available. The agent now enforces a five-second per-tool timeout on Unix main-thread execution (including Colab subprocesses). Timeout stops the run; uncertain writes are not retried and require reconciliation. On 30 November 2026, the team confirmed 41 passing tests in Google Colab, including the three new timeout tests. The live HTTP socket timeout is 30 seconds.
 
 Synthetic data, simulated notifications, in-memory state and sequential execution only. No real authentication or durable transactions. Not for clinical use.
 
