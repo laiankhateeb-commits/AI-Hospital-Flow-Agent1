@@ -36,7 +36,7 @@ Expected answer: P1. This deterministic mock experiment compares retrieved conte
 | Full | 621 | P1 | Yes |
 | Compact | 410 | Not available | No |
 
-Compact context reduces the size by approximately 34%, but loses the initial candidate information.
+
 
 ## 4. Verification and Limitations
 
