@@ -54,7 +54,7 @@ The project uses synthetic data, simulated notifications, in-memory state and se
 - **Laian Khateeb:** Collaborative project design, development, implementation, testing and documentation; additionally initiated Google Colab work and managed the GitHub repository.
 
 Both team members participated in the project and reviewed the implementation.
-## Project Links
 
+## Project Links
 - **GitHub Repository:** https://github.com/laiankhateeb-commits/AI-Hospital-Flow-Agent1
-- **Google Colab Notebook:** https://colab.research.google.com/github/laiankhateeb-
+- **Google Colab Notebook:** https://colab.research.google.com/github/laiankhateeb-commits/AI-Hospital-Flow-Agent1/blob/main/notebooks/hospital_flow_demo1.ipynb
