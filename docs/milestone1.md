@@ -1,4 +1,5 @@
 # Milestone 1 — AI Hospital Flow Agent
+
 **Team:** Rawnaq Maghamsi and Lian Khatib
 
 ## Decision and outcome
@@ -15,12 +16,19 @@ Question: Which patient was initially considered for transfer? Expected P1. Dete
 | Full | 621 | P1 | Yes |
 | Compact | 410 | Not available | No |
 
-Compact context saves 34% of characters but loses the initial candidate fact.
+Compact context saves approximately 34% of characters but loses the initial candidate fact.
 
 ## Verification and limitations
-Previous revision: 36 tests passed in Colab. Latest revision: 38 tests passed locally; mock traces regenerated in `docs/traces`. Latest Colab run and live API not yet verified. Synthetic data, simulated notifications, in-memory state and sequential execution only. No real authentication or durable transactions. Clinic tools have bounded in-memory operations but no enforced wall-clock timeout; live HTTP socket timeout is 30 seconds. Not for clinical use.
+The latest revision passed all 38 automated tests locally and in Google Colab. On 30 November 2026, all eight notebook code cells executed successfully, with 38 tests passing in 0.22 seconds.
+
+The Colab demonstration verified conversation isolation, context comparison, simulated human approval, patient reassignment and recovery from a temporary tool failure through retry. Execution traces are available in `docs/traces`. Notebook outputs were saved to GitHub.
+
+Live API execution remains unverified because no API key is available. Clinic tools have bounded in-memory operations but no enforced wall-clock timeout. The live HTTP socket timeout is 30 seconds.
+
+Synthetic data, simulated notifications, in-memory state and sequential execution only. No real authentication or durable transactions. Not for clinical use.
 
 ## Contributions
+
 | Member | Contribution |
 |---|---|
 | Rawnaq Maghamsi | Agent design, testing, documentation |
