@@ -44,12 +44,12 @@ Live API execution remains unverified because no API key is available. The agent
 
 The project uses synthetic data, simulated notifications, in-memory state and sequential execution only. It has no real authentication or durable transactions and is not intended for clinical use.
 
-## Contributions
+## Contributions and Responsibility
 
-| Member | Contribution |
-|---|---|
-| Rawnaq Maghamsi | Collaborative project design, development, implementation, testing and documentation |
-| Laian Khateeb | Collaborative project design, development, implementation, testing and documentation; initiated the Colab work and managed the GitHub repository |
+- **Rawnaq Maghamsi:** Collaborative project design, development, implementation, testing and documentation.
+- **Laian Khateeb:** Collaborative project design, development, implementation, testing and documentation; additionally initiated the Google Colab work and managed the GitHub repository.
+
+Both team members participated in the project and reviewed the implementation.
 
 ## Project Links
 
