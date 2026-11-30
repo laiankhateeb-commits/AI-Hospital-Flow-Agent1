@@ -51,6 +51,7 @@ The project uses synthetic data, simulated notifications, in-memory state and se
 | Rawnaq Maghamsi | Collaborative project design, development, implementation, testing and documentation |
 | Laian Khateeb | Collaborative project design, development, implementation, testing and documentation; initiated the Colab work and managed the GitHub repository |
 
-## GitHub Repository
+## Project Links
 
-[AI-Hospital-Flow-Agent1](https://github.com/laiankhateeb-commits/AI-Hospital-Flow-Agent1)
+- **GitHub Repository:** [AI-Hospital-Flow-Agent1](https://github.com/laiankhateeb-commits/AI-Hospital-Flow-Agent1/tree/main)
+- **Google Colab Notebook:** [Open Notebook](https://colab.research.google.com/drive/17aY-KQ5iJieLyWmMKpWZgQpabm06JCVC#scrollTo=12Kik6WQtLIY)
