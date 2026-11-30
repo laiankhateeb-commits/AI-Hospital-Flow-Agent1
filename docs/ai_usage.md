@@ -1,14 +1,33 @@
 # AI Usage Appendix — AI Hospital Flow Agent
+
 **Team:** Rawnaq Maghamsi and Lian Khatib
 
 ## Tools, dates and purpose
-ChatGPT GPT-6 (team-reported, 28 November 2026): architecture, Python tools, state, tests, notebook and documentation. ChatGPT GPT-6.2 (30 November 2026): project review, corrections, testing and documentation.
+ChatGPT GPT-6 (team-reported, 28 November 2026): architecture, Python tools, state, tests, notebook and documentation.
+
+ChatGPT GPT-6.2 (30 November 2026): project review, corrections, testing, debugging and documentation.
 
 ## Instructions and incorporated work
-Design synthetic clinic tools, workload estimates, same-specialty transfers, explicit proposal-specific approval, isolated conversations, controlled retries, tests, traces and Colab. AI-assisted revisions include validation of model output, stale proposal checks, optional live JSON adapter, counted retries, context snapshots, compact context supplied to the live adapter, prevention of non-improving mock transfers and permanent-error handling.
+Design synthetic clinic tools, workload estimates, same-specialty transfers, explicit proposal-specific approval, isolated conversations, controlled retries, tests, traces and Colab.
+
+AI-assisted revisions include validation of model output, stale proposal checks, optional live JSON adapter, counted retries, context snapshots, compact context supplied to the live adapter, prevention of non-improving mock transfers and permanent-error handling.
 
 ## Verification
-Original 31 tests and revised 36 tests passed in the assistant environment. The team reproduced 36 passing tests in Colab after changing `pytest -v` to `python -m pytest -v` to fix a `src` import error. The team also ran the mock demonstration, retry, context comparison and isolation examples and saved notebook outputs to GitHub. The latest assistant revision passed 38 tests locally and reproduced both mock traces and the 621/410-character context comparison. The latest revision has not yet been rerun by the team in Colab. Live API execution and a fresh runtime remain unverified.
+The original 31 tests and revised 36 tests passed in the assistant environment.
+
+The team reproduced 36 passing tests in Colab after changing `pytest -v` to `python -m pytest -v` to resolve a `src` import error.
+
+The latest revision passed all 38 automated tests locally and in Google Colab on 30 November 2026. All eight notebook code cells executed successfully, with 38 tests passing in 0.22 seconds.
+
+The team verified the mock demonstration, temporary failure recovery, simulated approval, patient reassignment, context comparison and conversation isolation. The notebook and execution outputs were saved to the project repository on GitHub.
+
+## Limitations
+Live API execution remains unverified because no API key is available. Clinic tools do not currently enforce a wall-clock timeout.
+
+The project uses synthetic data and simulated notifications only. It is not intended for real clinical use.
 
 ## Contributions and responsibility
-Rawnaq Maghamsi: agent design, testing and documentation. Lian Khatib: code implementation, testing, Colab and GitHub. Both students must review and understand all submitted work. AI output may contain errors. Synthetic data and simulated notifications only; no real clinical use. Verify the original model/date before submission.
+- **Rawnaq Maghamsi:** Agent design, testing and documentation.
+- **Lian Khatib:** Code implementation, testing, Colab and GitHub.
+
+Both students retain responsibility for reviewing, understanding and validating all submitted work. AI-generated output may contain errors. The original reported model and date should be confirmed before submission.
