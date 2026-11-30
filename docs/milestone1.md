@@ -50,13 +50,10 @@ The project uses synthetic data, simulated notifications, in-memory state and se
 
 ## 5. Contributions and Responsibility
 
-| Team member | Contributions |
-|---|---|
-| Rawnaq Maghamsi | Collaborative project design, development, implementation, testing and documentation. |
-| Laian Khateeb | Collaborative project design, development, implementation, testing and documentation; additionally initiated Google Colab work and managed the GitHub repository. |
+- **Rawnaq Maghamsi:** Collaborative project design, development, implementation, testing and documentation.
+- **Laian Khateeb:** Collaborative project design, development, implementation, testing and documentation; additionally initiated Google Colab work and managed the GitHub repository.
 
 Both team members participated in the project and reviewed the implementation.
-
 ## Project Links
 
 - **GitHub Repository:** https://github.com/laiankhateeb-commits/AI-Hospital-Flow-Agent1
