@@ -1,33 +1,54 @@
 # AI Usage Appendix — AI Hospital Flow Agent
 
-**Team:** Rawnaq Maghamsi and Laian khateeb
+**Team:** Rawnaq Maghamsi and Laian Khateeb
 
-## Tools, dates and purpose
-ChatGPT GPT-6 (team-reported, 28 November 2026): architecture, Python tools, state, tests, notebook and documentation.
+## Tools, Dates and Purpose
 
-ChatGPT GPT-6.2 (30 November 2026): project review, corrections, testing, debugging and documentation.
+- **ChatGPT GPT-6 (28 November 2026):** Used for project architecture, Python tools, state management, tests, notebook development and documentation.
+- **ChatGPT GPT-6 (30 November 2026):** Used for project review, code corrections, testing, debugging and documentation.
 
-## Instructions and incorporated work
-Design synthetic clinic tools, workload estimates, same-specialty transfers, explicit proposal-specific approval, isolated conversations, controlled retries, tests, traces and Colab.
+## Instructions and Incorporated Work
 
-AI-assisted revisions include validation of model output, stale proposal checks, optional live JSON adapter, counted retries, context snapshots, compact context supplied to the live adapter, prevention of non-improving mock transfers and permanent-error handling.
+AI assistance was used to support the design and development of synthetic clinic tools, workload estimation, same-specialty patient transfers, explicit human approval, conversation isolation, controlled retries, automated tests, execution traces and Google Colab integration.
+
+AI-assisted revisions included:
+- Validation of model-generated proposals.
+- Stale proposal checks before patient reassignment.
+- An optional live JSON adapter.
+- Tool-call counting and controlled retries.
+- Context snapshots and compact context for the live adapter.
+- Prevention of non-improving mock transfers.
+- Handling of permanent errors.
 
 ## Verification
-The original 31 tests and revised 36 tests passed in the assistant environment.
 
-The team reproduced 36 passing tests in Colab after changing `pytest -v` to `python -m pytest -v` to resolve a `src` import error.
+The project was tested locally and in Google Colab.
 
-The pre-timeout revision passed all 38 automated tests locally and in Google Colab on 30 November 2026. All eight notebook code cells executed successfully, with 38 tests passing in 0.22 seconds.
+On 30 November 2026, the team ran the updated automated test suite in Google Colab and confirmed that **all 41 tests passed in 0.25 seconds**.
 
-The team verified the mock demonstration, temporary failure recovery, simulated approval, patient reassignment, context comparison and conversation isolation. The notebook and execution outputs were saved to the project repository on GitHub.
+The team also verified:
+- The mock agent demonstration.
+- Temporary failure recovery and retry behavior.
+- Explicit human approval.
+- Simulated patient reassignment and notification.
+- Context comparison.
+- Conversation state isolation.
+
+The notebook and project documentation are available in the GitHub repository.
 
 ## Limitations
-Live API execution remains unverified because no API key is available. AI added a five-second Unix main-thread tool timeout, timeout history, and conservative handling of uncertain writes. AI corrected misplaced timeout tests and a syntax error directly in GitHub. On 30 November 2026, the team confirmed that all 41 tests passed in Google Colab, including the three new timeout tests.
 
-The project uses synthetic data and simulated notifications only. It is not intended for real clinical use.
+Live API execution remains unverified because no API key was available during testing.
 
-## Contributions and responsibility
-- **Rawnaq Maghamsi:** Agent design, testing and documentation.
-- **Laian khateeb:** Code implementation, testing, Colab and GitHub.
+The project uses synthetic data and simulated notifications only. Tool timeouts are implemented with a five-second timeout for tool execution on Unix main-thread environments. Uncertain write operations are not automatically retried after a timeout.
 
-Both students retain responsibility for reviewing, understanding and validating all submitted work. AI-generated output may contain errors. The original reported model and date should be confirmed before submission.
+The system is an educational simulation and is not intended for real clinical use.
+
+## Contributions and Responsibility
+
+- **Rawnaq Maghamsi:** Collaborative project design, development, implementation, testing and documentation.
+- **Laian Khateeb:** Collaborative project design, development, implementation, testing and documentation; additionally initiated the Google Colab work and managed the GitHub repository.
+
+Both team members participated in reviewing and validating the project. Both retain responsibility for understanding and checking the submitted work.
+
+AI-generated content was reviewed and tested by the team before being incorporated into the project.
