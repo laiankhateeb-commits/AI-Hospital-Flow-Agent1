@@ -17,12 +17,12 @@ The original 31 tests and revised 36 tests passed in the assistant environment.
 
 The team reproduced 36 passing tests in Colab after changing `pytest -v` to `python -m pytest -v` to resolve a `src` import error.
 
-The latest revision passed all 38 automated tests locally and in Google Colab on 30 November 2026. All eight notebook code cells executed successfully, with 38 tests passing in 0.22 seconds.
+The pre-timeout revision passed all 38 automated tests locally and in Google Colab on 30 November 2026. All eight notebook code cells executed successfully, with 38 tests passing in 0.22 seconds.
 
 The team verified the mock demonstration, temporary failure recovery, simulated approval, patient reassignment, context comparison and conversation isolation. The notebook and execution outputs were saved to the project repository on GitHub.
 
 ## Limitations
-Live API execution remains unverified because no API key is available. Clinic tools do not currently enforce a wall-clock timeout.
+Live API execution remains unverified because no API key is available. AI added a five-second Unix main-thread tool timeout, timeout history, and conservative handling of uncertain writes. AI corrected misplaced timeout tests and a syntax error directly in GitHub. Three new tests are present; the expected 41-test suite awaits execution.
 
 The project uses synthetic data and simulated notifications only. It is not intended for real clinical use.
 
