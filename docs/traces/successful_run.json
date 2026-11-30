@@ -1,0 +1,147 @@
+{
+  "mode": "mock",
+  "proposal": {
+    "status": "waiting_for_approval",
+    "tool_calls": 5,
+    "proposal": {
+      "proposal_id": "7b2f058b119343b398b5f28ebee7ecdc",
+      "patient_id": "P1",
+      "source_doctor_id": "D1",
+      "target_doctor_id": "D2",
+      "reason": "The selected doctor has the highest estimated workload, and the target doctor has the same specialty and available capacity."
+    }
+  },
+  "result": {
+    "status": "completed",
+    "tool_calls": 8,
+    "transfer": {
+      "success": true,
+      "patient_id": "P1",
+      "old_doctor_id": "D1",
+      "new_doctor_id": "D2"
+    },
+    "notification": {
+      "success": true,
+      "patient_id": "P1",
+      "message": "Your appointment has been reassigned.",
+      "status": "simulated"
+    }
+  },
+  "history": [
+    {
+      "manager_request": "Reduce the busiest doctor workload if safe."
+    },
+    {
+      "tool": "get_clinic_state",
+      "attempt": 1,
+      "result": {
+        "clinic_id": "CLINIC1",
+        "doctors": [
+          {
+            "doctor_id": "D1",
+            "name": "Dr. Lina",
+            "specialty": "Family Medicine",
+            "waiting_patients": [
+              "P1",
+              "P2",
+              "P3"
+            ],
+            "waiting_count": 3,
+            "capacity": 8
+          },
+          {
+            "doctor_id": "D2",
+            "name": "Dr. Omar",
+            "specialty": "Family Medicine",
+            "waiting_patients": [
+              "P4"
+            ],
+            "waiting_count": 1,
+            "capacity": 8
+          },
+          {
+            "doctor_id": "D3",
+            "name": "Dr. Sara",
+            "specialty": "Pediatrics",
+            "waiting_patients": [
+              "P5",
+              "P6"
+            ],
+            "waiting_count": 2,
+            "capacity": 8
+          }
+        ]
+      }
+    },
+    {
+      "tool": "estimate_load",
+      "attempt": 1,
+      "result": {
+        "doctor_id": "D1",
+        "waiting_count": 3,
+        "estimated_load_minutes": 60
+      }
+    },
+    {
+      "tool": "estimate_load",
+      "attempt": 1,
+      "result": {
+        "doctor_id": "D2",
+        "waiting_count": 1,
+        "estimated_load_minutes": 20
+      }
+    },
+    {
+      "tool": "estimate_load",
+      "attempt": 1,
+      "result": {
+        "doctor_id": "D3",
+        "waiting_count": 2,
+        "estimated_load_minutes": 40
+      }
+    },
+    {
+      "tool": "check_eligibility",
+      "attempt": 1,
+      "result": {
+        "patient_id": "P1",
+        "target_doctor_id": "D2",
+        "eligible": true,
+        "reason": "Specialty matches"
+      }
+    },
+    {
+      "approval": "7b2f058b119343b398b5f28ebee7ecdc"
+    },
+    {
+      "tool": "check_eligibility",
+      "attempt": 1,
+      "result": {
+        "patient_id": "P1",
+        "target_doctor_id": "D2",
+        "eligible": true,
+        "reason": "Specialty matches"
+      }
+    },
+    {
+      "tool": "reassign_patient",
+      "attempt": 1,
+      "result": {
+        "success": true,
+        "patient_id": "P1",
+        "old_doctor_id": "D1",
+        "new_doctor_id": "D2"
+      }
+    },
+    {
+      "tool": "notify_patient",
+      "attempt": 1,
+      "result": {
+        "success": true,
+        "patient_id": "P1",
+        "message": "Your appointment has been reassigned.",
+        "status": "simulated"
+      }
+    }
+  ]
+}

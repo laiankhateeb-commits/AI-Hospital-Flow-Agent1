@@ -151,7 +151,7 @@ class ClinicTools:
 
         target_specialty = self.doctors[target_doctor_id]["specialty"]
 
-        eligible = required_specialty == target_specialty
+        eligible = (required_specialty == target_specialty == self.doctors[patient["doctor_id"]]["specialty"] and patient["doctor_id"] != target_doctor_id)
 
         return {
             "patient_id": patient_id,

@@ -7,6 +7,7 @@ from typing import Optional
 class ConversationState:
     conversation_id: str
     status: str = "started"
+    tool_calls: int = 0
     history: list = field(default_factory=list)
     decision_log: list = field(default_factory=list)
     pending_proposal: Optional[dict] = None

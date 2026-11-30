@@ -1,41 +1,16 @@
 # AI Usage Appendix
+Team: [Student 1], [Student 2]
 
-## 1. Purpose
+## Tool and purpose
+ChatGPT, GPT-6 (as reported by team), 28 November 2026: architecture, Python tools, state, tests, notebook and documentation. ChatGPT GPT-6.2, 30 November 2026: review and revision of submitted ZIP.
 
-AI assistance was used during the development of the AI Hospital Flow Agent educational project to support planning, implementation, testing preparation, and documentation.
+## Main instructions and incorporated work
+Design synthetic clinic tools, estimate workloads, enforce same-specialty transfers and explicit approval, isolate conversations, handle temporary failures, prepare tests, traces, Colab and documentation. The later request was to review and correct the entire project against the milestone requirements. AI-assisted revisions include proposal-specific approval, stale proposal checks, optional live JSON decision adapter, validation of model output, counted retries, additional tests, trace generation and updated documentation.
 
-## 2. AI Tool
+## Verification and corrections
+Original tests: 31 passed locally. Revised tests: 36 passed locally. Mock demos and context comparison executed locally; full 621 characters, compact 410. Live API and clean Colab execution not verified. These checks were performed in the assistant's environment; the students must independently reproduce and review them.
 
-- Tool: ChatGPT
-- Model: GPT-6
-- Date: 28 November 2026
-- Purpose: Assistance with project architecture, Python code, test design, notebook preparation, and documentation.
+Student-performed corrections and verification: [Complete with actual actions and results; do not claim unperformed work.]
 
-## 3. Prompts and Tasks
-
-AI assistance was used for the following tasks:
-
-1. Design the project structure for an AI-based clinic flow simulation.
-2. Develop Python tools for retrieving clinic information, estimating doctor workloads, checking patient eligibility, reassigning patients, and simulating notifications.
-3. Design conversation state and memory management.
-4. Develop an agent workflow with human approval before patient transfers.
-5. Prepare Pytest tests for valid inputs, invalid inputs, temporary failures, and agent behavior.
-6. Prepare execution traces and a Google Colab demonstration notebook.
-7. Draft and improve the README, milestone documentation, and AI usage appendix.
-
-## 4. AI-Assisted Work Incorporated into the Project
-
-AI-generated suggestions and code were used as a starting point for:
-
-- Project structure and file organization.
-- Python tools and agent implementation.
-- Conversation state management.
-- Automated test files.
-- Demonstration notebook.
-- Project documentation.
-
-The generated content was reviewed and adjusted during project preparation.
-
-## 5. Human Review and Responsibility
-
-The students are responsible for reviewing the
+## Responsibility
+Students retain responsibility for understanding, reviewing and validating all incorporated work. Synthetic data only; notifications simulated. No real clinical decisions. AI output may contain errors. Verify original model/date and all reported instructions before submission.

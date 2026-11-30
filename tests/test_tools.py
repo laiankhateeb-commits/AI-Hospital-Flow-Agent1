@@ -150,3 +150,8 @@ def test_notify_patient_empty_message():
 
     with pytest.raises(ValueError):
         tools.notify_patient("P1", "", True)
+
+
+def test_reassign_invalid_patient():
+    with pytest.raises(ValueError):
+        ClinicTools().reassign_patient('P99','D2',True)

@@ -104,16 +104,19 @@ AI-Hospital-Flow-Agent1/
 │   └── milestone1.md
 ├── notebooks/
 │   └── hospital_flow_demo1.ipynb
-└── traces/
+└── docs/traces/
     ├── successful_run.json
     └── temporary_failure_run.json
 ```
 
 ## Limitations
 
-- The decision component uses a deterministic mock model, not a real language model (LLM).
-- The model does not interpret manager requests using natural language understanding.
+- Default mode uses a deterministic mock; optional live mode uses an OpenAI JSON decision adapter.
+- The mock does not interpret natural language; live mode requires an API key and has not been verified.
 - The clinic and patient data is synthetic.
 - Notifications are simulated and are not sent to real patients.
 - The project is an educational prototype and is not intended for real clinical decisions or hospital operations.
 
+
+## Optional live mode
+Set `OPENAI_API_KEY` in the environment or Colab Secrets; optionally set `OPENAI_MODEL` (default `gpt-4o-mini`). Never commit keys. The demo simulates manager approval after a proposal; application callers must explicitly approve the proposal ID. Maximum 10 external tool attempts per proposal lifecycle, including retries.
