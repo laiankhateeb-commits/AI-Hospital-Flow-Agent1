@@ -86,3 +86,10 @@ def test_empty_conversation_id():
         assert False
     except ValueError:
         assert True
+
+
+def test_context_is_snapshot():
+    manager = StateManager()
+    manager.add_history('a', {'value': 'original'})
+    manager.full_context('a')['history'][0]['value'] = 'changed'
+    assert manager.full_context('a')['history'][0]['value'] == 'original'

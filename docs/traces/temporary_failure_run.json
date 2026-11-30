@@ -4,7 +4,7 @@
     "status": "waiting_for_approval",
     "tool_calls": 5,
     "proposal": {
-      "proposal_id": "2bf86be8d04446b59ab7d34bcc202604",
+      "proposal_id": "c60ebf223c0e4335a1a575b413145338",
       "patient_id": "P1",
       "source_doctor_id": "D1",
       "target_doctor_id": "D2",
@@ -111,7 +111,7 @@
       }
     },
     {
-      "approval": "2bf86be8d04446b59ab7d34bcc202604"
+      "approval": "c60ebf223c0e4335a1a575b413145338"
     },
     {
       "tool": "check_eligibility",

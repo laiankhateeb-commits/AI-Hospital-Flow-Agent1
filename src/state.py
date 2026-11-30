@@ -1,3 +1,4 @@
+from copy import deepcopy
 
 from dataclasses import dataclass, field
 from typing import Optional
@@ -51,8 +52,8 @@ class StateManager:
         return {
             "conversation_id": state.conversation_id,
             "status": state.status,
-            "pending_proposal": state.pending_proposal,
-            "recent_decisions": state.decision_log[-5:]
+            "pending_proposal": deepcopy(state.pending_proposal),
+            "recent_decisions": deepcopy(state.decision_log[-5:])
         }
 
     def full_context(self, conversation_id):
@@ -61,7 +62,7 @@ class StateManager:
         return {
             "conversation_id": state.conversation_id,
             "status": state.status,
-            "history": state.history,
-            "decision_log": state.decision_log,
-            "pending_proposal": state.pending_proposal
+            "history": deepcopy(state.history),
+            "decision_log": deepcopy(state.decision_log),
+            "pending_proposal": deepcopy(state.pending_proposal)
         }

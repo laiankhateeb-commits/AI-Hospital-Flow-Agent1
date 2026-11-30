@@ -118,7 +118,7 @@ class ClinicTools:
     def estimate_load(self, doctor_id):
         self._before_tool("estimate_load")
 
-        if doctor_id not in self.doctors:
+        if not isinstance(doctor_id, str) or doctor_id not in self.doctors:
             raise ValueError("Unknown doctor ID")
 
         waiting_count = sum(
@@ -137,11 +137,14 @@ class ClinicTools:
 
     def check_eligibility(self, patient_id, target_doctor_id):
         self._before_tool("check_eligibility")
+        return self._eligibility(patient_id, target_doctor_id)
 
-        if patient_id not in self.patients:
+    def _eligibility(self, patient_id, target_doctor_id):
+
+        if not isinstance(patient_id, str) or patient_id not in self.patients:
             raise ValueError("Unknown patient ID")
 
-        if target_doctor_id not in self.doctors:
+        if not isinstance(target_doctor_id, str) or target_doctor_id not in self.doctors:
             raise ValueError("Unknown doctor ID")
 
         patient = self.patients[patient_id]
@@ -177,10 +180,10 @@ class ClinicTools:
                 "Human approval is required"
             )
 
-        if patient_id not in self.patients:
+        if not isinstance(patient_id, str) or patient_id not in self.patients:
             raise ValueError("Unknown patient ID")
 
-        if target_doctor_id not in self.doctors:
+        if not isinstance(target_doctor_id, str) or target_doctor_id not in self.doctors:
             raise ValueError("Unknown doctor ID")
 
         patient = self.patients[patient_id]
@@ -191,7 +194,7 @@ class ClinicTools:
                 "reason": "Appointment has changed"
             }
 
-        eligibility_result = self.check_eligibility(
+        eligibility_result = self._eligibility(
             patient_id,
             target_doctor_id
         )
@@ -236,7 +239,7 @@ class ClinicTools:
                 "Human approval is required"
             )
 
-        if patient_id not in self.patients:
+        if not isinstance(patient_id, str) or patient_id not in self.patients:
             raise ValueError("Unknown patient ID")
 
         if not isinstance(message, str) or not message.strip():

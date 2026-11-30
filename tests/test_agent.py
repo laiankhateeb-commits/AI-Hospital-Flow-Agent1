@@ -130,3 +130,9 @@ def test_untrusted_model_output():
     a=HospitalFlowAgent(model=Bad())
     assert a.run('a','transfer')['status']=='rejected'
     assert a.tools.patients['P1']['doctor_id']=='D1'
+
+
+def test_balanced_load_does_not_trigger_transfer():
+    a = HospitalFlowAgent()
+    a.tools.patients['P1']['doctor_id'] = 'D2'
+    assert a.run('balanced', 'balance')['status'] == 'no_action'
