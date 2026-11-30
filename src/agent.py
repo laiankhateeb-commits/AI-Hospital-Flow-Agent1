@@ -585,4 +585,96 @@ class HospitalFlowAgent:
                 status,
                 error=type(exc).__name__,
                 transfer=transfer
+                
+def test_agent_handles_read_timeout(monkeypatch):
+    import time
+    import src.agent as agent_module
+
+    monkeypatch.setattr(
+        agent_module, "TOOL_TIMEOUT_SECONDS", 0.05
+    )
+
+    agent = HospitalFlowAgent()
+
+    def slow_tool(clinic_id):
+        time.sleep(1)
+
+    monkeypatch.setattr(
+        agent.tools, "get_clinic_state", slow_tool
+    )
+
+    result = agent.run("timeout_read", "Check clinic")
+
+    assert result["status"] == "tool_timeout"
+    assert result["tool_calls"] == 1
+
+
+def test_timeout_is_recorded_in_history(monkeypatch):
+    import time
+    import src.agent as agent_module
+
+    monkeypatch.setattr(
+        agent_module, "TOOL_TIMEOUT_SECONDS", 0.05
+    )
+
+    agent = HospitalFlowAgent()
+
+    def slow_tool(clinic_id):
+        time.sleep(1)
+
+    monkeypatch.setattr(
+        agent.tools, "get_clinic_state", slow_tool
+    )
+
+    agent.run("timeout_history", "Check clinic")
+
+    state = agent.state_manager.get_state(
+        "timeout_history"
+    )
+
+    assert any(
+        entry.get("error_type") == "timeout"
+        for entry in state.history
+    )
+
+
+def test_write_timeout_does_not_retry(monkeypatch):
+    import time
+    import src.agent as agent_module
+
+    agent = HospitalFlowAgent()
+
+    result = agent.run(
+        "timeout_write", "Find a patient transfer"
+    )
+
+    proposal = result["proposal"]
+    attempts = []
+
+    def slow_transfer(patient_id, target_doctor_id,
+                      human_approval):
+        attempts.append(patient_id)
+        time.sleep(1)
+        agent.tools.patients[patient_id]["doctor_id"] = (
+            target_doctor_id
+        )
+
+    monkeypatch.setattr(
+        agent_module, "TOOL_TIMEOUT_SECONDS", 0.05
+    )
+
+    monkeypatch.setattr(
+        agent.tools, "reassign_patient", slow_transfer
+    )
+
+    result = agent.approve_transfer(
+        "timeout_write",
+        proposal["proposal_id"],
+        True
+    )
+
+    assert result["status"] == "transfer_outcome_unknown"
+    assert len(attempts) == 1
+    assert agent.tools.patients["P1"]["doctor_id"] == "D1"
+
             )
