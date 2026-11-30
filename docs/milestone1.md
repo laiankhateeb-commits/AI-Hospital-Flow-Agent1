@@ -19,11 +19,11 @@ Question: Which patient was initially considered for transfer? Expected P1. Dete
 Compact context saves approximately 34% of characters but loses the initial candidate fact.
 
 ## Verification and limitations
-The latest revision passed all 38 automated tests locally and in Google Colab. On 30 November 2026, all eight notebook code cells executed successfully, with 38 tests passing in 0.22 seconds.
+The pre-timeout revision passed all 38 automated tests locally and in Google Colab. On 30 November 2026, all eight notebook code cells executed successfully, with 38 tests passing in 0.22 seconds.
 
 The Colab demonstration verified conversation isolation, context comparison, simulated human approval, patient reassignment and recovery from a temporary tool failure through retry. Execution traces are available in `docs/traces`. Notebook outputs were saved to GitHub.
 
-Live API execution remains unverified because no API key is available. Clinic tools have bounded in-memory operations but no enforced wall-clock timeout. The live HTTP socket timeout is 30 seconds.
+Live API execution remains unverified because no API key is available. The agent now enforces a five-second per-tool timeout on Unix main-thread execution (including Colab subprocesses). Timeout stops the run; uncertain writes are not retried and require reconciliation. Three new timeout tests bring the expected suite to 41; the updated suite has not yet been rerun. The live HTTP socket timeout is 30 seconds.
 
 Synthetic data, simulated notifications, in-memory state and sequential execution only. No real authentication or durable transactions. Not for clinical use.
 
