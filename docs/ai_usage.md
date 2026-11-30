@@ -1,16 +1,33 @@
-# AI Usage Appendix
-Team: [Student 1], [Student 2]
+# AI Usage Appendix — AI Hospital Flow Agent
 
-## Tool and purpose
-ChatGPT, GPT-6 (as reported by team), 28 November 2026: architecture, Python tools, state, tests, notebook and documentation. ChatGPT GPT-6.2, 30 November 2026: review and revision of submitted ZIP.
+**Team Members:** Rawnaq Maghamsi and Lian Khatib
 
-## Main instructions and incorporated work
-Design synthetic clinic tools, estimate workloads, enforce same-specialty transfers and explicit approval, isolate conversations, handle temporary failures, prepare tests, traces, Colab and documentation. The later request was to review and correct the entire project against the milestone requirements. AI-assisted revisions include proposal-specific approval, stale proposal checks, optional live JSON decision adapter, validation of model output, counted retries, additional tests, trace generation and updated documentation.
+## 1. AI Tools and Purpose
 
-## Verification and corrections
-Original tests: 31 passed locally. Revised tests: 36 passed locally. Mock demos and context comparison executed locally; full 621 characters, compact 410. Live API and clean Colab execution not verified. These checks were performed in the assistant's environment; the students must independently reproduce and review them.
+The following AI tools were used during the development and review of the project:
 
-Student-performed corrections and verification: [Complete with actual actions and results; do not claim unperformed work.]
+- **ChatGPT, GPT-6 — 28 November 2026:** Assisted with agent architecture, Python tools, state management, automated tests, notebook preparation, and project documentation. Model identification is based on the team's original record.
+- **ChatGPT, GPT-6.2 — 30 November 2026:** Assisted with project review, code corrections, testing, Google Colab troubleshooting, and documentation updates.
 
-## Responsibility
-Students retain responsibility for understanding, reviewing and validating all incorporated work. Synthetic data only; notifications simulated. No real clinical decisions. AI output may contain errors. Verify original model/date and all reported instructions before submission.
+AI was used as a development and learning assistant throughout the project.
+
+## 2. Main Instructions Provided to AI
+
+The main instructions included:
+
+- Design an AI agent for balancing clinic workloads.
+- Use synthetic clinic and patient data.
+- Estimate doctor workloads and propose suitable patient transfers.
+- Restrict transfers to doctors of the same specialty.
+- Require explicit human approval before execution.
+- Maintain independent conversation states.
+- Handle temporary tool failures using controlled retries.
+- Compare full and compact context strategies.
+- Prepare automated tests, execution traces, Google Colab demonstrations, and documentation.
+- Review and correct the project against the milestone requirements.
+
+## 3. AI-Assisted Contributions and Improvements
+
+AI-assisted revisions included:
+
+-
