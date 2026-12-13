@@ -1,0 +1,568 @@
+{
+  "scenario": "budget_exhaustion",
+  "model_mode": "mock",
+  "approval_mode": "simulated",
+  "checkpoints": [
+    {
+      "thread_id": "budget_exhaustion",
+      "status": "stopped_budget",
+      "step": 2,
+      "next_nodes": [],
+      "checkpoint_id": "1f1f7014-8013-615d-8008-3e1e604bafd8"
+    }
+  ],
+  "stream_updates": [
+    {
+      "node": "classify",
+      "update": {
+        "event": "model",
+        "status": "running",
+        "trace": [
+          {
+            "node": "classify",
+            "event": "model",
+            "status": "running",
+            "step_before": 0,
+            "step_after": 0
+          }
+        ]
+      }
+    },
+    {
+      "node": "model",
+      "update": {
+        "event": "read",
+        "next_tool": {
+          "name": "get_clinic_state",
+          "args": [
+            "CLINIC1"
+          ]
+        },
+        "messages": [
+          {
+            "role": "model",
+            "decision": {
+              "action": "tool",
+              "tool": "get_clinic_state",
+              "args": [
+                "CLINIC1"
+              ]
+            }
+          }
+        ],
+        "trace": [
+          {
+            "node": "model",
+            "event": "read",
+            "status": "running",
+            "step_before": 0,
+            "step_after": 0
+          }
+        ]
+      }
+    },
+    {
+      "node": "read_tool",
+      "update": {
+        "step": 1,
+        "observations": [
+          {
+            "step": 1,
+            "tool": "get_clinic_state",
+            "args": [
+              "CLINIC1"
+            ],
+            "outcome": "ok",
+            "result": {
+              "clinic_id": "CLINIC1",
+              "doctors": [
+                {
+                  "doctor_id": "D1",
+                  "name": "Dr. Lina",
+                  "specialty": "Family Medicine",
+                  "waiting_patients": [
+                    "P1",
+                    "P2",
+                    "P3"
+                  ],
+                  "waiting_count": 3,
+                  "capacity": 8
+                },
+                {
+                  "doctor_id": "D2",
+                  "name": "Dr. Omar",
+                  "specialty": "Family Medicine",
+                  "waiting_patients": [
+                    "P4"
+                  ],
+                  "waiting_count": 1,
+                  "capacity": 8
+                },
+                {
+                  "doctor_id": "D3",
+                  "name": "Dr. Sara",
+                  "specialty": "Pediatrics",
+                  "waiting_patients": [
+                    "P5",
+                    "P6"
+                  ],
+                  "waiting_count": 2,
+                  "capacity": 8
+                }
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "tool",
+            "step": 1,
+            "tool": "get_clinic_state",
+            "args": [
+              "CLINIC1"
+            ],
+            "outcome": "ok",
+            "result": {
+              "clinic_id": "CLINIC1",
+              "doctors": [
+                {
+                  "doctor_id": "D1",
+                  "name": "Dr. Lina",
+                  "specialty": "Family Medicine",
+                  "waiting_patients": [
+                    "P1",
+                    "P2",
+                    "P3"
+                  ],
+                  "waiting_count": 3,
+                  "capacity": 8
+                },
+                {
+                  "doctor_id": "D2",
+                  "name": "Dr. Omar",
+                  "specialty": "Family Medicine",
+                  "waiting_patients": [
+                    "P4"
+                  ],
+                  "waiting_count": 1,
+                  "capacity": 8
+                },
+                {
+                  "doctor_id": "D3",
+                  "name": "Dr. Sara",
+                  "specialty": "Pediatrics",
+                  "waiting_patients": [
+                    "P5",
+                    "P6"
+                  ],
+                  "waiting_count": 2,
+                  "capacity": 8
+                }
+              ]
+            }
+          }
+        ],
+        "event": "model",
+        "trace": [
+          {
+            "node": "read_tool",
+            "event": "model",
+            "status": "running",
+            "step_before": 0,
+            "step_after": 1
+          }
+        ]
+      }
+    },
+    {
+      "node": "model",
+      "update": {
+        "event": "read",
+        "next_tool": {
+          "name": "estimate_load",
+          "args": [
+            "D1"
+          ]
+        },
+        "messages": [
+          {
+            "role": "model",
+            "decision": {
+              "action": "tool",
+              "tool": "estimate_load",
+              "args": [
+                "D1"
+              ]
+            }
+          }
+        ],
+        "trace": [
+          {
+            "node": "model",
+            "event": "read",
+            "status": "running",
+            "step_before": 1,
+            "step_after": 1
+          }
+        ]
+      }
+    },
+    {
+      "node": "read_tool",
+      "update": {
+        "step": 2,
+        "observations": [
+          {
+            "step": 2,
+            "tool": "estimate_load",
+            "args": [
+              "D1"
+            ],
+            "outcome": "ok",
+            "result": {
+              "doctor_id": "D1",
+              "waiting_count": 3,
+              "estimated_load_minutes": 60
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "tool",
+            "step": 2,
+            "tool": "estimate_load",
+            "args": [
+              "D1"
+            ],
+            "outcome": "ok",
+            "result": {
+              "doctor_id": "D1",
+              "waiting_count": 3,
+              "estimated_load_minutes": 60
+            }
+          }
+        ],
+        "event": "model",
+        "trace": [
+          {
+            "node": "read_tool",
+            "event": "model",
+            "status": "running",
+            "step_before": 1,
+            "step_after": 2
+          }
+        ]
+      }
+    },
+    {
+      "node": "model",
+      "update": {
+        "event": "read",
+        "next_tool": {
+          "name": "estimate_load",
+          "args": [
+            "D2"
+          ]
+        },
+        "messages": [
+          {
+            "role": "model",
+            "decision": {
+              "action": "tool",
+              "tool": "estimate_load",
+              "args": [
+                "D2"
+              ]
+            }
+          }
+        ],
+        "trace": [
+          {
+            "node": "model",
+            "event": "read",
+            "status": "running",
+            "step_before": 2,
+            "step_after": 2
+          }
+        ]
+      }
+    },
+    {
+      "node": "read_tool",
+      "update": {
+        "status": "stopped_budget",
+        "event": "finish",
+        "response": "Tool-step budget exhausted.",
+        "step": 2,
+        "observations": [],
+        "messages": [],
+        "trace": [
+          {
+            "node": "read_tool",
+            "event": "finish",
+            "status": "stopped_budget",
+            "step_before": 2,
+            "step_after": 2
+          }
+        ]
+      }
+    },
+    {
+      "node": "respond",
+      "update": {
+        "event": "end",
+        "approval_receipt": {},
+        "next_tool": {},
+        "trace": [
+          {
+            "node": "respond",
+            "event": "end",
+            "status": "stopped_budget",
+            "step_before": 2,
+            "step_after": 2
+          }
+        ]
+      }
+    }
+  ],
+  "final_state": {
+    "conversation_id": "budget_exhaustion",
+    "request": "Reduce the busiest doctor's workload if safe.",
+    "clinic_id": "CLINIC1",
+    "max_steps": 2,
+    "step": 2,
+    "status": "stopped_budget",
+    "event": "end",
+    "next_tool": {},
+    "proposal": {},
+    "approval_receipt": {},
+    "response": "Tool-step budget exhausted.",
+    "transfer": {},
+    "notification": {},
+    "observations": [
+      {
+        "step": 1,
+        "tool": "get_clinic_state",
+        "args": [
+          "CLINIC1"
+        ],
+        "outcome": "ok",
+        "result": {
+          "clinic_id": "CLINIC1",
+          "doctors": [
+            {
+              "doctor_id": "D1",
+              "name": "Dr. Lina",
+              "specialty": "Family Medicine",
+              "waiting_patients": [
+                "P1",
+                "P2",
+                "P3"
+              ],
+              "waiting_count": 3,
+              "capacity": 8
+            },
+            {
+              "doctor_id": "D2",
+              "name": "Dr. Omar",
+              "specialty": "Family Medicine",
+              "waiting_patients": [
+                "P4"
+              ],
+              "waiting_count": 1,
+              "capacity": 8
+            },
+            {
+              "doctor_id": "D3",
+              "name": "Dr. Sara",
+              "specialty": "Pediatrics",
+              "waiting_patients": [
+                "P5",
+                "P6"
+              ],
+              "waiting_count": 2,
+              "capacity": 8
+            }
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "tool": "estimate_load",
+        "args": [
+          "D1"
+        ],
+        "outcome": "ok",
+        "result": {
+          "doctor_id": "D1",
+          "waiting_count": 3,
+          "estimated_load_minutes": 60
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "manager",
+        "request": "Reduce the busiest doctor's workload if safe.",
+        "clinic_id": "CLINIC1"
+      },
+      {
+        "role": "model",
+        "decision": {
+          "action": "tool",
+          "tool": "get_clinic_state",
+          "args": [
+            "CLINIC1"
+          ]
+        }
+      },
+      {
+        "role": "tool",
+        "step": 1,
+        "tool": "get_clinic_state",
+        "args": [
+          "CLINIC1"
+        ],
+        "outcome": "ok",
+        "result": {
+          "clinic_id": "CLINIC1",
+          "doctors": [
+            {
+              "doctor_id": "D1",
+              "name": "Dr. Lina",
+              "specialty": "Family Medicine",
+              "waiting_patients": [
+                "P1",
+                "P2",
+                "P3"
+              ],
+              "waiting_count": 3,
+              "capacity": 8
+            },
+            {
+              "doctor_id": "D2",
+              "name": "Dr. Omar",
+              "specialty": "Family Medicine",
+              "waiting_patients": [
+                "P4"
+              ],
+              "waiting_count": 1,
+              "capacity": 8
+            },
+            {
+              "doctor_id": "D3",
+              "name": "Dr. Sara",
+              "specialty": "Pediatrics",
+              "waiting_patients": [
+                "P5",
+                "P6"
+              ],
+              "waiting_count": 2,
+              "capacity": 8
+            }
+          ]
+        }
+      },
+      {
+        "role": "model",
+        "decision": {
+          "action": "tool",
+          "tool": "estimate_load",
+          "args": [
+            "D1"
+          ]
+        }
+      },
+      {
+        "role": "tool",
+        "step": 2,
+        "tool": "estimate_load",
+        "args": [
+          "D1"
+        ],
+        "outcome": "ok",
+        "result": {
+          "doctor_id": "D1",
+          "waiting_count": 3,
+          "estimated_load_minutes": 60
+        }
+      },
+      {
+        "role": "model",
+        "decision": {
+          "action": "tool",
+          "tool": "estimate_load",
+          "args": [
+            "D2"
+          ]
+        }
+      }
+    ],
+    "trace": [
+      {
+        "node": "classify",
+        "event": "model",
+        "status": "running",
+        "step_before": 0,
+        "step_after": 0
+      },
+      {
+        "node": "model",
+        "event": "read",
+        "status": "running",
+        "step_before": 0,
+        "step_after": 0
+      },
+      {
+        "node": "read_tool",
+        "event": "model",
+        "status": "running",
+        "step_before": 0,
+        "step_after": 1
+      },
+      {
+        "node": "model",
+        "event": "read",
+        "status": "running",
+        "step_before": 1,
+        "step_after": 1
+      },
+      {
+        "node": "read_tool",
+        "event": "model",
+        "status": "running",
+        "step_before": 1,
+        "step_after": 2
+      },
+      {
+        "node": "model",
+        "event": "read",
+        "status": "running",
+        "step_before": 2,
+        "step_after": 2
+      },
+      {
+        "node": "read_tool",
+        "event": "finish",
+        "status": "stopped_budget",
+        "step_before": 2,
+        "step_after": 2
+      },
+      {
+        "node": "respond",
+        "event": "end",
+        "status": "stopped_budget",
+        "step_before": 2,
+        "step_after": 2
+      }
+    ]
+  },
+  "final_assignments": {
+    "P1": "D1",
+    "P2": "D1",
+    "P3": "D1",
+    "P4": "D2",
+    "P5": "D3",
+    "P6": "D3"
+  }
+}

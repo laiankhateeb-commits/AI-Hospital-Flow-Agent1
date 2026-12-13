@@ -1,0 +1,45 @@
+# Milestone 2 — Progress report
+
+**Team:** Rawnaq Maghamsi and Laian Khateeb
+**Date:** 13 December 2026 | **Due:** 16 December 2026
+
+## Completed against approved specification
+
+- Synthetic clinic workload estimation, same-specialty transfer recommendations, capacity/source/appointment validation, human approval and simulated notification. All five previously approved tools retained.
+- Converted sequential control flow to a LangGraph StateGraph with TypedDict, three list reducers, conditional edges, model–tool cycle, bounded attempts, clarification and approval interrupts, and InMemorySaver with separate thread IDs.
+- Four required paths have automated tests and stream traces; 67 local tests passed (52 existing, 15 new). Added a reproducible Colab runner, graph diagram and documentation.
+
+| Approved tool | Implementation status |
+|---|---|
+| get_clinic_state | Implemented — synthetic in-memory data |
+| estimate_load | Implemented — deterministic 20 min/patient |
+| check_eligibility | Implemented — specialty/source rules |
+| reassign_patient | Implemented — simulated write only after approval |
+| notify_patient | Implemented — simulated notification, no external message |
+
+## Feedback and changes
+
+Milestone 1 feedback: runtime contracts, no boolean approval argument in write tools, context table with message/decision counts and lost information, and an AI appendix with explicit prompts. The four corrections were implemented; the historical prompts are labelled reconstructions pending team verification. New graph adds missing-information handling, checkpoint/interrupt orchestration and one retry for known pre-mutation read failures. No approved tool was removed. Graph workers do not use the original Unix SIGALRM deadline wrapper; all current tools are bounded in-memory and live HTTP retains a 30-second timeout.
+
+## Updated success measure
+
+In the synthetic default scenario, maximum estimated workload falls from 60 to 40 minutes (20-minute improvement) after approval. Target: 4/4 required paths reach their expected outcomes and zero unauthorized writes in the regression tests. Observed locally: 4/4 paths, zero unauthorized writes in those tests. No clinical performance or safety claim is made.
+
+## Remaining work for lessons 6–9
+
+- Lesson 6: consider retrieval of synthetic clinic policies with verified sources; keep policy enforcement in code.
+- Lesson 7: evaluate a single agent first; add multiple agents only if role separation demonstrably improves results.
+- Evaluation: create a larger synthetic scenario set (including ambiguous requests, stale data, and malicious notes), compare mock/live outcomes, record metrics.
+- Deployment: clean Colab verification; then durable state, authenticated approval and idempotent integrations if justified. No real patient deployment in this course scope.
+
+**Risks:** API cost/unavailability; unverified live-model decisions; ephemeral checkpoints and sequential simulation; old AI prompts not recoverable verbatim; course LangGraph version needs confirmation.
+
+## Contribution table
+
+| Contributor | Verified activity / pending review |
+|---|---|
+| Rawnaq Maghamsi | Provided instructor feedback, milestone requirements and lesson materials; requested and reviewed Milestone 1 fixes. Review Milestone 2 graph, tests and documents before submission. |
+| Laian Khateeb | Original joint development and review, initiated Colab work and managed GitHub (Milestone 1 record). Confirm Milestone 2 contribution and run the revised notebook with the team. |
+| ChatGPT | Assisted with the Milestone 2 implementation, tests, generated traces and docs; see AI appendix. |
+
+Both students must verify the actual allocation of Milestone 2 work before submitting; the report does not assert unverified contributions.

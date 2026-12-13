@@ -1,0 +1,1351 @@
+{
+  "scenario": "missing_information",
+  "model_mode": "mock",
+  "approval_mode": "simulated",
+  "checkpoints": [
+    {
+      "thread_id": "missing_information",
+      "status": "waiting_for_clarification",
+      "step": 0,
+      "next_nodes": [
+        "ask_user"
+      ],
+      "checkpoint_id": "1f1f7014-7c48-660b-8001-1954a4adfbe7"
+    },
+    {
+      "thread_id": "missing_information",
+      "status": "waiting_for_approval",
+      "step": 5,
+      "next_nodes": [
+        "await_approval"
+      ],
+      "checkpoint_id": "1f1f7014-7cb7-6475-800e-da316b082c13"
+    },
+    {
+      "thread_id": "missing_information",
+      "status": "completed",
+      "step": 8,
+      "next_nodes": [],
+      "checkpoint_id": "1f1f7014-7d12-636c-8012-2ba8ae2d67d5"
+    }
+  ],
+  "stream_updates": [
+    {
+      "node": "classify",
+      "update": {
+        "status": "waiting_for_clarification",
+        "event": "clarify",
+        "messages": [
+          {
+            "role": "assistant",
+            "missing": [
+              "clinic_id"
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "node": "classify",
+            "event": "clarify",
+            "status": "waiting_for_clarification",
+            "step_before": 0,
+            "step_after": 0
+          }
+        ]
+      }
+    },
+    {
+      "node": "__interrupt__",
+      "interrupts": [
+        {
+          "kind": "clarification",
+          "missing": [
+            "clinic_id"
+          ],
+          "question": "Supply the missing request or clinic ID."
+        }
+      ]
+    },
+    {
+      "node": "ask_user",
+      "update": {
+        "clinic_id": "CLINIC1",
+        "event": "classify",
+        "status": "running",
+        "messages": [
+          {
+            "role": "manager",
+            "clarification": {
+              "clinic_id": "CLINIC1"
+            }
+          }
+        ],
+        "trace": [
+          {
+            "node": "ask_user",
+            "event": "classify",
+            "status": "running",
+            "step_before": 0,
+            "step_after": 0
+          }
+        ]
+      }
+    },
+    {
+      "node": "classify",
+      "update": {
+        "event": "model",
+        "status": "running",
+        "trace": [
+          {
+            "node": "classify",
+            "event": "model",
+            "status": "running",
+            "step_before": 0,
+            "step_after": 0
+          }
+        ]
+      }
+    },
+    {
+      "node": "model",
+      "update": {
+        "event": "read",
+        "next_tool": {
+          "name": "get_clinic_state",
+          "args": [
+            "CLINIC1"
+          ]
+        },
+        "messages": [
+          {
+            "role": "model",
+            "decision": {
+              "action": "tool",
+              "tool": "get_clinic_state",
+              "args": [
+                "CLINIC1"
+              ]
+            }
+          }
+        ],
+        "trace": [
+          {
+            "node": "model",
+            "event": "read",
+            "status": "running",
+            "step_before": 0,
+            "step_after": 0
+          }
+        ]
+      }
+    },
+    {
+      "node": "read_tool",
+      "update": {
+        "step": 1,
+        "observations": [
+          {
+            "step": 1,
+            "tool": "get_clinic_state",
+            "args": [
+              "CLINIC1"
+            ],
+            "outcome": "ok",
+            "result": {
+              "clinic_id": "CLINIC1",
+              "doctors": [
+                {
+                  "doctor_id": "D1",
+                  "name": "Dr. Lina",
+                  "specialty": "Family Medicine",
+                  "waiting_patients": [
+                    "P1",
+                    "P2",
+                    "P3"
+                  ],
+                  "waiting_count": 3,
+                  "capacity": 8
+                },
+                {
+                  "doctor_id": "D2",
+                  "name": "Dr. Omar",
+                  "specialty": "Family Medicine",
+                  "waiting_patients": [
+                    "P4"
+                  ],
+                  "waiting_count": 1,
+                  "capacity": 8
+                },
+                {
+                  "doctor_id": "D3",
+                  "name": "Dr. Sara",
+                  "specialty": "Pediatrics",
+                  "waiting_patients": [
+                    "P5",
+                    "P6"
+                  ],
+                  "waiting_count": 2,
+                  "capacity": 8
+                }
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "tool",
+            "step": 1,
+            "tool": "get_clinic_state",
+            "args": [
+              "CLINIC1"
+            ],
+            "outcome": "ok",
+            "result": {
+              "clinic_id": "CLINIC1",
+              "doctors": [
+                {
+                  "doctor_id": "D1",
+                  "name": "Dr. Lina",
+                  "specialty": "Family Medicine",
+                  "waiting_patients": [
+                    "P1",
+                    "P2",
+                    "P3"
+                  ],
+                  "waiting_count": 3,
+                  "capacity": 8
+                },
+                {
+                  "doctor_id": "D2",
+                  "name": "Dr. Omar",
+                  "specialty": "Family Medicine",
+                  "waiting_patients": [
+                    "P4"
+                  ],
+                  "waiting_count": 1,
+                  "capacity": 8
+                },
+                {
+                  "doctor_id": "D3",
+                  "name": "Dr. Sara",
+                  "specialty": "Pediatrics",
+                  "waiting_patients": [
+                    "P5",
+                    "P6"
+                  ],
+                  "waiting_count": 2,
+                  "capacity": 8
+                }
+              ]
+            }
+          }
+        ],
+        "event": "model",
+        "trace": [
+          {
+            "node": "read_tool",
+            "event": "model",
+            "status": "running",
+            "step_before": 0,
+            "step_after": 1
+          }
+        ]
+      }
+    },
+    {
+      "node": "model",
+      "update": {
+        "event": "read",
+        "next_tool": {
+          "name": "estimate_load",
+          "args": [
+            "D1"
+          ]
+        },
+        "messages": [
+          {
+            "role": "model",
+            "decision": {
+              "action": "tool",
+              "tool": "estimate_load",
+              "args": [
+                "D1"
+              ]
+            }
+          }
+        ],
+        "trace": [
+          {
+            "node": "model",
+            "event": "read",
+            "status": "running",
+            "step_before": 1,
+            "step_after": 1
+          }
+        ]
+      }
+    },
+    {
+      "node": "read_tool",
+      "update": {
+        "step": 2,
+        "observations": [
+          {
+            "step": 2,
+            "tool": "estimate_load",
+            "args": [
+              "D1"
+            ],
+            "outcome": "ok",
+            "result": {
+              "doctor_id": "D1",
+              "waiting_count": 3,
+              "estimated_load_minutes": 60
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "tool",
+            "step": 2,
+            "tool": "estimate_load",
+            "args": [
+              "D1"
+            ],
+            "outcome": "ok",
+            "result": {
+              "doctor_id": "D1",
+              "waiting_count": 3,
+              "estimated_load_minutes": 60
+            }
+          }
+        ],
+        "event": "model",
+        "trace": [
+          {
+            "node": "read_tool",
+            "event": "model",
+            "status": "running",
+            "step_before": 1,
+            "step_after": 2
+          }
+        ]
+      }
+    },
+    {
+      "node": "model",
+      "update": {
+        "event": "read",
+        "next_tool": {
+          "name": "estimate_load",
+          "args": [
+            "D2"
+          ]
+        },
+        "messages": [
+          {
+            "role": "model",
+            "decision": {
+              "action": "tool",
+              "tool": "estimate_load",
+              "args": [
+                "D2"
+              ]
+            }
+          }
+        ],
+        "trace": [
+          {
+            "node": "model",
+            "event": "read",
+            "status": "running",
+            "step_before": 2,
+            "step_after": 2
+          }
+        ]
+      }
+    },
+    {
+      "node": "read_tool",
+      "update": {
+        "step": 3,
+        "observations": [
+          {
+            "step": 3,
+            "tool": "estimate_load",
+            "args": [
+              "D2"
+            ],
+            "outcome": "ok",
+            "result": {
+              "doctor_id": "D2",
+              "waiting_count": 1,
+              "estimated_load_minutes": 20
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "tool",
+            "step": 3,
+            "tool": "estimate_load",
+            "args": [
+              "D2"
+            ],
+            "outcome": "ok",
+            "result": {
+              "doctor_id": "D2",
+              "waiting_count": 1,
+              "estimated_load_minutes": 20
+            }
+          }
+        ],
+        "event": "model",
+        "trace": [
+          {
+            "node": "read_tool",
+            "event": "model",
+            "status": "running",
+            "step_before": 2,
+            "step_after": 3
+          }
+        ]
+      }
+    },
+    {
+      "node": "model",
+      "update": {
+        "event": "read",
+        "next_tool": {
+          "name": "estimate_load",
+          "args": [
+            "D3"
+          ]
+        },
+        "messages": [
+          {
+            "role": "model",
+            "decision": {
+              "action": "tool",
+              "tool": "estimate_load",
+              "args": [
+                "D3"
+              ]
+            }
+          }
+        ],
+        "trace": [
+          {
+            "node": "model",
+            "event": "read",
+            "status": "running",
+            "step_before": 3,
+            "step_after": 3
+          }
+        ]
+      }
+    },
+    {
+      "node": "read_tool",
+      "update": {
+        "step": 4,
+        "observations": [
+          {
+            "step": 4,
+            "tool": "estimate_load",
+            "args": [
+              "D3"
+            ],
+            "outcome": "ok",
+            "result": {
+              "doctor_id": "D3",
+              "waiting_count": 2,
+              "estimated_load_minutes": 40
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "tool",
+            "step": 4,
+            "tool": "estimate_load",
+            "args": [
+              "D3"
+            ],
+            "outcome": "ok",
+            "result": {
+              "doctor_id": "D3",
+              "waiting_count": 2,
+              "estimated_load_minutes": 40
+            }
+          }
+        ],
+        "event": "model",
+        "trace": [
+          {
+            "node": "read_tool",
+            "event": "model",
+            "status": "running",
+            "step_before": 3,
+            "step_after": 4
+          }
+        ]
+      }
+    },
+    {
+      "node": "model",
+      "update": {
+        "event": "eligibility",
+        "proposal": {
+          "proposal_id": "6314a9af974c4ce2bd3d271cc391a892",
+          "conversation_id": "missing_information",
+          "patient_id": "P1",
+          "source_doctor_id": "D1",
+          "target_doctor_id": "D2",
+          "reason": "The selected doctor has the highest estimated workload, and the target doctor has the same specialty and available capacity."
+        },
+        "messages": [
+          {
+            "role": "model",
+            "decision": {
+              "action": "propose_transfer",
+              "patient_id": "P1",
+              "source_doctor_id": "D1",
+              "target_doctor_id": "D2",
+              "reason": "The selected doctor has the highest estimated workload, and the target doctor has the same specialty and available capacity."
+            }
+          }
+        ],
+        "trace": [
+          {
+            "node": "model",
+            "event": "eligibility",
+            "status": "running",
+            "step_before": 4,
+            "step_after": 4
+          }
+        ]
+      }
+    },
+    {
+      "node": "eligibility",
+      "update": {
+        "step": 5,
+        "observations": [
+          {
+            "step": 5,
+            "tool": "check_eligibility",
+            "args": [
+              "P1",
+              "D2"
+            ],
+            "outcome": "ok",
+            "result": {
+              "patient_id": "P1",
+              "target_doctor_id": "D2",
+              "eligible": true,
+              "reason": "Specialty matches"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "tool",
+            "step": 5,
+            "tool": "check_eligibility",
+            "args": [
+              "P1",
+              "D2"
+            ],
+            "outcome": "ok",
+            "result": {
+              "patient_id": "P1",
+              "target_doctor_id": "D2",
+              "eligible": true,
+              "reason": "Specialty matches"
+            }
+          }
+        ],
+        "event": "approval",
+        "trace": [
+          {
+            "node": "eligibility",
+            "event": "approval",
+            "status": "running",
+            "step_before": 4,
+            "step_after": 5
+          }
+        ]
+      }
+    },
+    {
+      "node": "prepare_approval",
+      "update": {
+        "status": "waiting_for_approval",
+        "event": "await",
+        "trace": [
+          {
+            "node": "prepare_approval",
+            "event": "await",
+            "status": "waiting_for_approval",
+            "step_before": 5,
+            "step_after": 5
+          }
+        ]
+      }
+    },
+    {
+      "node": "__interrupt__",
+      "interrupts": [
+        {
+          "kind": "approval",
+          "proposal": {
+            "proposal_id": "6314a9af974c4ce2bd3d271cc391a892",
+            "conversation_id": "missing_information",
+            "patient_id": "P1",
+            "source_doctor_id": "D1",
+            "target_doctor_id": "D2",
+            "reason": "The selected doctor has the highest estimated workload, and the target doctor has the same specialty and available capacity."
+          },
+          "question": "Approve this exact proposal?"
+        }
+      ]
+    },
+    {
+      "node": "await_approval",
+      "update": {
+        "status": "running",
+        "event": "recheck",
+        "approval_receipt": {
+          "proposal_id": "6314a9af974c4ce2bd3d271cc391a892",
+          "conversation_id": "missing_information",
+          "patient_id": "P1",
+          "source_doctor_id": "D1",
+          "target_doctor_id": "D2"
+        },
+        "messages": [
+          {
+            "role": "human_approval",
+            "proposal_id": "6314a9af974c4ce2bd3d271cc391a892"
+          }
+        ],
+        "trace": [
+          {
+            "node": "await_approval",
+            "event": "recheck",
+            "status": "running",
+            "step_before": 5,
+            "step_after": 5
+          }
+        ]
+      }
+    },
+    {
+      "node": "recheck",
+      "update": {
+        "step": 6,
+        "observations": [
+          {
+            "step": 6,
+            "tool": "check_eligibility",
+            "args": [
+              "P1",
+              "D2"
+            ],
+            "outcome": "ok",
+            "result": {
+              "patient_id": "P1",
+              "target_doctor_id": "D2",
+              "eligible": true,
+              "reason": "Specialty matches"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "tool",
+            "step": 6,
+            "tool": "check_eligibility",
+            "args": [
+              "P1",
+              "D2"
+            ],
+            "outcome": "ok",
+            "result": {
+              "patient_id": "P1",
+              "target_doctor_id": "D2",
+              "eligible": true,
+              "reason": "Specialty matches"
+            }
+          }
+        ],
+        "event": "write",
+        "trace": [
+          {
+            "node": "recheck",
+            "event": "write",
+            "status": "running",
+            "step_before": 5,
+            "step_after": 6
+          }
+        ]
+      }
+    },
+    {
+      "node": "execute_approved",
+      "update": {
+        "status": "completed",
+        "event": "finish",
+        "response": "Approved workflow ended: completed",
+        "step": 8,
+        "observations": [
+          {
+            "step": 7,
+            "tool": "reassign_patient",
+            "args": [
+              "P1",
+              "D2"
+            ],
+            "outcome": "ok",
+            "result": {
+              "success": true,
+              "patient_id": "P1",
+              "old_doctor_id": "D1",
+              "new_doctor_id": "D2"
+            }
+          },
+          {
+            "step": 8,
+            "tool": "notify_patient",
+            "args": [
+              "P1",
+              "Your appointment has been reassigned."
+            ],
+            "outcome": "ok",
+            "result": {
+              "success": true,
+              "patient_id": "P1",
+              "message": "Your appointment has been reassigned.",
+              "status": "simulated"
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "tool",
+            "step": 7,
+            "tool": "reassign_patient",
+            "args": [
+              "P1",
+              "D2"
+            ],
+            "outcome": "ok",
+            "result": {
+              "success": true,
+              "patient_id": "P1",
+              "old_doctor_id": "D1",
+              "new_doctor_id": "D2"
+            }
+          },
+          {
+            "role": "tool",
+            "step": 8,
+            "tool": "notify_patient",
+            "args": [
+              "P1",
+              "Your appointment has been reassigned."
+            ],
+            "outcome": "ok",
+            "result": {
+              "success": true,
+              "patient_id": "P1",
+              "message": "Your appointment has been reassigned.",
+              "status": "simulated"
+            }
+          }
+        ],
+        "transfer": {
+          "success": true,
+          "patient_id": "P1",
+          "old_doctor_id": "D1",
+          "new_doctor_id": "D2"
+        },
+        "notification": {
+          "success": true,
+          "patient_id": "P1",
+          "message": "Your appointment has been reassigned.",
+          "status": "simulated"
+        },
+        "approval_receipt": {},
+        "trace": [
+          {
+            "node": "execute_approved",
+            "event": "finish",
+            "status": "completed",
+            "step_before": 6,
+            "step_after": 8
+          }
+        ]
+      }
+    },
+    {
+      "node": "respond",
+      "update": {
+        "event": "end",
+        "approval_receipt": {},
+        "next_tool": {},
+        "trace": [
+          {
+            "node": "respond",
+            "event": "end",
+            "status": "completed",
+            "step_before": 8,
+            "step_after": 8
+          }
+        ]
+      }
+    }
+  ],
+  "final_state": {
+    "conversation_id": "missing_information",
+    "request": "Reduce the busiest doctor's workload if safe.",
+    "clinic_id": "CLINIC1",
+    "max_steps": 10,
+    "step": 8,
+    "status": "completed",
+    "event": "end",
+    "next_tool": {},
+    "proposal": {
+      "proposal_id": "6314a9af974c4ce2bd3d271cc391a892",
+      "conversation_id": "missing_information",
+      "patient_id": "P1",
+      "source_doctor_id": "D1",
+      "target_doctor_id": "D2",
+      "reason": "The selected doctor has the highest estimated workload, and the target doctor has the same specialty and available capacity."
+    },
+    "approval_receipt": {},
+    "response": "Approved workflow ended: completed",
+    "transfer": {
+      "success": true,
+      "patient_id": "P1",
+      "old_doctor_id": "D1",
+      "new_doctor_id": "D2"
+    },
+    "notification": {
+      "success": true,
+      "patient_id": "P1",
+      "message": "Your appointment has been reassigned.",
+      "status": "simulated"
+    },
+    "observations": [
+      {
+        "step": 1,
+        "tool": "get_clinic_state",
+        "args": [
+          "CLINIC1"
+        ],
+        "outcome": "ok",
+        "result": {
+          "clinic_id": "CLINIC1",
+          "doctors": [
+            {
+              "doctor_id": "D1",
+              "name": "Dr. Lina",
+              "specialty": "Family Medicine",
+              "waiting_patients": [
+                "P1",
+                "P2",
+                "P3"
+              ],
+              "waiting_count": 3,
+              "capacity": 8
+            },
+            {
+              "doctor_id": "D2",
+              "name": "Dr. Omar",
+              "specialty": "Family Medicine",
+              "waiting_patients": [
+                "P4"
+              ],
+              "waiting_count": 1,
+              "capacity": 8
+            },
+            {
+              "doctor_id": "D3",
+              "name": "Dr. Sara",
+              "specialty": "Pediatrics",
+              "waiting_patients": [
+                "P5",
+                "P6"
+              ],
+              "waiting_count": 2,
+              "capacity": 8
+            }
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "tool": "estimate_load",
+        "args": [
+          "D1"
+        ],
+        "outcome": "ok",
+        "result": {
+          "doctor_id": "D1",
+          "waiting_count": 3,
+          "estimated_load_minutes": 60
+        }
+      },
+      {
+        "step": 3,
+        "tool": "estimate_load",
+        "args": [
+          "D2"
+        ],
+        "outcome": "ok",
+        "result": {
+          "doctor_id": "D2",
+          "waiting_count": 1,
+          "estimated_load_minutes": 20
+        }
+      },
+      {
+        "step": 4,
+        "tool": "estimate_load",
+        "args": [
+          "D3"
+        ],
+        "outcome": "ok",
+        "result": {
+          "doctor_id": "D3",
+          "waiting_count": 2,
+          "estimated_load_minutes": 40
+        }
+      },
+      {
+        "step": 5,
+        "tool": "check_eligibility",
+        "args": [
+          "P1",
+          "D2"
+        ],
+        "outcome": "ok",
+        "result": {
+          "patient_id": "P1",
+          "target_doctor_id": "D2",
+          "eligible": true,
+          "reason": "Specialty matches"
+        }
+      },
+      {
+        "step": 6,
+        "tool": "check_eligibility",
+        "args": [
+          "P1",
+          "D2"
+        ],
+        "outcome": "ok",
+        "result": {
+          "patient_id": "P1",
+          "target_doctor_id": "D2",
+          "eligible": true,
+          "reason": "Specialty matches"
+        }
+      },
+      {
+        "step": 7,
+        "tool": "reassign_patient",
+        "args": [
+          "P1",
+          "D2"
+        ],
+        "outcome": "ok",
+        "result": {
+          "success": true,
+          "patient_id": "P1",
+          "old_doctor_id": "D1",
+          "new_doctor_id": "D2"
+        }
+      },
+      {
+        "step": 8,
+        "tool": "notify_patient",
+        "args": [
+          "P1",
+          "Your appointment has been reassigned."
+        ],
+        "outcome": "ok",
+        "result": {
+          "success": true,
+          "patient_id": "P1",
+          "message": "Your appointment has been reassigned.",
+          "status": "simulated"
+        }
+      }
+    ],
+    "messages": [
+      {
+        "role": "manager",
+        "request": "Reduce the busiest doctor's workload if safe.",
+        "clinic_id": ""
+      },
+      {
+        "role": "assistant",
+        "missing": [
+          "clinic_id"
+        ]
+      },
+      {
+        "role": "manager",
+        "clarification": {
+          "clinic_id": "CLINIC1"
+        }
+      },
+      {
+        "role": "model",
+        "decision": {
+          "action": "tool",
+          "tool": "get_clinic_state",
+          "args": [
+            "CLINIC1"
+          ]
+        }
+      },
+      {
+        "role": "tool",
+        "step": 1,
+        "tool": "get_clinic_state",
+        "args": [
+          "CLINIC1"
+        ],
+        "outcome": "ok",
+        "result": {
+          "clinic_id": "CLINIC1",
+          "doctors": [
+            {
+              "doctor_id": "D1",
+              "name": "Dr. Lina",
+              "specialty": "Family Medicine",
+              "waiting_patients": [
+                "P1",
+                "P2",
+                "P3"
+              ],
+              "waiting_count": 3,
+              "capacity": 8
+            },
+            {
+              "doctor_id": "D2",
+              "name": "Dr. Omar",
+              "specialty": "Family Medicine",
+              "waiting_patients": [
+                "P4"
+              ],
+              "waiting_count": 1,
+              "capacity": 8
+            },
+            {
+              "doctor_id": "D3",
+              "name": "Dr. Sara",
+              "specialty": "Pediatrics",
+              "waiting_patients": [
+                "P5",
+                "P6"
+              ],
+              "waiting_count": 2,
+              "capacity": 8
+            }
+          ]
+        }
+      },
+      {
+        "role": "model",
+        "decision": {
+          "action": "tool",
+          "tool": "estimate_load",
+          "args": [
+            "D1"
+          ]
+        }
+      },
+      {
+        "role": "tool",
+        "step": 2,
+        "tool": "estimate_load",
+        "args": [
+          "D1"
+        ],
+        "outcome": "ok",
+        "result": {
+          "doctor_id": "D1",
+          "waiting_count": 3,
+          "estimated_load_minutes": 60
+        }
+      },
+      {
+        "role": "model",
+        "decision": {
+          "action": "tool",
+          "tool": "estimate_load",
+          "args": [
+            "D2"
+          ]
+        }
+      },
+      {
+        "role": "tool",
+        "step": 3,
+        "tool": "estimate_load",
+        "args": [
+          "D2"
+        ],
+        "outcome": "ok",
+        "result": {
+          "doctor_id": "D2",
+          "waiting_count": 1,
+          "estimated_load_minutes": 20
+        }
+      },
+      {
+        "role": "model",
+        "decision": {
+          "action": "tool",
+          "tool": "estimate_load",
+          "args": [
+            "D3"
+          ]
+        }
+      },
+      {
+        "role": "tool",
+        "step": 4,
+        "tool": "estimate_load",
+        "args": [
+          "D3"
+        ],
+        "outcome": "ok",
+        "result": {
+          "doctor_id": "D3",
+          "waiting_count": 2,
+          "estimated_load_minutes": 40
+        }
+      },
+      {
+        "role": "model",
+        "decision": {
+          "action": "propose_transfer",
+          "patient_id": "P1",
+          "source_doctor_id": "D1",
+          "target_doctor_id": "D2",
+          "reason": "The selected doctor has the highest estimated workload, and the target doctor has the same specialty and available capacity."
+        }
+      },
+      {
+        "role": "tool",
+        "step": 5,
+        "tool": "check_eligibility",
+        "args": [
+          "P1",
+          "D2"
+        ],
+        "outcome": "ok",
+        "result": {
+          "patient_id": "P1",
+          "target_doctor_id": "D2",
+          "eligible": true,
+          "reason": "Specialty matches"
+        }
+      },
+      {
+        "role": "human_approval",
+        "proposal_id": "6314a9af974c4ce2bd3d271cc391a892"
+      },
+      {
+        "role": "tool",
+        "step": 6,
+        "tool": "check_eligibility",
+        "args": [
+          "P1",
+          "D2"
+        ],
+        "outcome": "ok",
+        "result": {
+          "patient_id": "P1",
+          "target_doctor_id": "D2",
+          "eligible": true,
+          "reason": "Specialty matches"
+        }
+      },
+      {
+        "role": "tool",
+        "step": 7,
+        "tool": "reassign_patient",
+        "args": [
+          "P1",
+          "D2"
+        ],
+        "outcome": "ok",
+        "result": {
+          "success": true,
+          "patient_id": "P1",
+          "old_doctor_id": "D1",
+          "new_doctor_id": "D2"
+        }
+      },
+      {
+        "role": "tool",
+        "step": 8,
+        "tool": "notify_patient",
+        "args": [
+          "P1",
+          "Your appointment has been reassigned."
+        ],
+        "outcome": "ok",
+        "result": {
+          "success": true,
+          "patient_id": "P1",
+          "message": "Your appointment has been reassigned.",
+          "status": "simulated"
+        }
+      }
+    ],
+    "trace": [
+      {
+        "node": "classify",
+        "event": "clarify",
+        "status": "waiting_for_clarification",
+        "step_before": 0,
+        "step_after": 0
+      },
+      {
+        "node": "ask_user",
+        "event": "classify",
+        "status": "running",
+        "step_before": 0,
+        "step_after": 0
+      },
+      {
+        "node": "classify",
+        "event": "model",
+        "status": "running",
+        "step_before": 0,
+        "step_after": 0
+      },
+      {
+        "node": "model",
+        "event": "read",
+        "status": "running",
+        "step_before": 0,
+        "step_after": 0
+      },
+      {
+        "node": "read_tool",
+        "event": "model",
+        "status": "running",
+        "step_before": 0,
+        "step_after": 1
+      },
+      {
+        "node": "model",
+        "event": "read",
+        "status": "running",
+        "step_before": 1,
+        "step_after": 1
+      },
+      {
+        "node": "read_tool",
+        "event": "model",
+        "status": "running",
+        "step_before": 1,
+        "step_after": 2
+      },
+      {
+        "node": "model",
+        "event": "read",
+        "status": "running",
+        "step_before": 2,
+        "step_after": 2
+      },
+      {
+        "node": "read_tool",
+        "event": "model",
+        "status": "running",
+        "step_before": 2,
+        "step_after": 3
+      },
+      {
+        "node": "model",
+        "event": "read",
+        "status": "running",
+        "step_before": 3,
+        "step_after": 3
+      },
+      {
+        "node": "read_tool",
+        "event": "model",
+        "status": "running",
+        "step_before": 3,
+        "step_after": 4
+      },
+      {
+        "node": "model",
+        "event": "eligibility",
+        "status": "running",
+        "step_before": 4,
+        "step_after": 4
+      },
+      {
+        "node": "eligibility",
+        "event": "approval",
+        "status": "running",
+        "step_before": 4,
+        "step_after": 5
+      },
+      {
+        "node": "prepare_approval",
+        "event": "await",
+        "status": "waiting_for_approval",
+        "step_before": 5,
+        "step_after": 5
+      },
+      {
+        "node": "await_approval",
+        "event": "recheck",
+        "status": "running",
+        "step_before": 5,
+        "step_after": 5
+      },
+      {
+        "node": "recheck",
+        "event": "write",
+        "status": "running",
+        "step_before": 5,
+        "step_after": 6
+      },
+      {
+        "node": "execute_approved",
+        "event": "finish",
+        "status": "completed",
+        "step_before": 6,
+        "step_after": 8
+      },
+      {
+        "node": "respond",
+        "event": "end",
+        "status": "completed",
+        "step_before": 8,
+        "step_after": 8
+      }
+    ]
+  },
+  "final_assignments": {
+    "P1": "D2",
+    "P2": "D1",
+    "P3": "D1",
+    "P4": "D2",
+    "P5": "D3",
+    "P6": "D3"
+  }
+}

@@ -1,5 +1,9 @@
 # AI Hospital Flow Agent
 
+**Team:** Rawnaq Maghamsi and Laian Khateeb
+
+**Milestone 2:** LangGraph orchestration. See [design and four paths](docs/milestone2.md), [progress report](docs/progress_report.md), and [AI usage appendix](docs/ai_usage.md). Milestone 1’s sequential implementation remains available for comparison.
+
 ## Project Overview
 
 AI Hospital Flow Agent is an educational simulation that helps a clinic manager monitor doctor workloads and suggest patient transfers between doctors of the same specialty.
@@ -39,6 +43,7 @@ The system uses synthetic data only.
 
 - Python 3.10+ on Unix/Linux (main-thread execution for tool timeouts)
 - Pytest
+- LangGraph (pinned release 1.0.10, course version to confirm)
 - Google Colab
 - GitHub
 
@@ -69,7 +74,24 @@ Open the project notebook in Google Colab:
 python -m pytest -v
 ```
 
-## Run the Demo
+## Milestone 2 — Run the graph
+
+```bash
+python -m src.graph_demo
+```
+
+This command uses the offline deterministic mock, explicitly simulated human approval, and prints actual graph stream updates and checkpoint results for four paths (success, clarification, temporary failure, budget exhaustion), plus two separate threads. JSON evidence is regenerated in `docs/graph_traces/`. The 67-test suite includes the original 52 tests and 15 graph tests.
+
+The graph is compiled with an in-memory checkpointer and uses real `interrupt` / `Command(resume=...)` for missing information and approval. For the diagram and orchestration details, see [Milestone 2](docs/milestone2.md). Review [Tool Contracts](docs/tool_contracts.md) for the unchanged runtime schemas.
+
+Optional live graph (requires an API key via environment or Colab Secrets; prompts for synthetic approval unless simulation is explicitly selected):
+```bash
+python -m src.graph_demo --live
+```
+
+Live API execution and clean Colab execution have not yet been verified. The locally tested Python version is 3.12. Confirm the course-specific LangGraph version before submitting.
+
+## Milestone 1 — Run the Demo
 
 ```bash
 python -m src.demo
@@ -94,17 +116,24 @@ AI-Hospital-Flow-Agent1/
 │   ├── __init__.py
 │   ├── agent.py
 │   ├── contracts.py
+│   ├── graph_model.py
+│   ├── hospital_graph.py
+│   ├── graph_demo.py
 │   ├── context_comparison.py
 │   ├── demo.py
 │   ├── state.py
 │   └── tools.py
 ├── tests/
 │   ├── test_agent.py
+│   ├── test_hospital_graph.py
 │   ├── test_state.py
 │   └── test_tools.py
 ├── docs/
 │   ├── ai_usage.md
 │   ├── milestone1.md
+│   ├── milestone2.md
+│   ├── progress_report.md
+│   ├── graph_traces/     # five generated JSON evidence files
 │   ├── tool_contracts.md
 │   └── traces/
 │       ├── successful_run.json

@@ -54,7 +54,7 @@ The team also verified:
 - Context comparison.
 - Conversation state isolation.
 
-The original notebook and project documentation are available in GitHub. The feedback revision was tested locally: 41 baseline tests passed and 52 revised tests passed. Both mock traces completed (8 and 9 calls); CLI rejection was also exercised. The revised notebook has not been run in Colab and the revision has not yet been uploaded.
+The original notebook and project documentation are available in GitHub. The feedback revision was tested locally: 41 baseline tests passed and 52 revised tests passed. Both mock traces completed (8 and 9 calls); CLI rejection was also exercised. The revised Milestone 1 notebook was not run in Colab at the time of the local verification; the feedback revision was subsequently uploaded in commit f7940751c02e79c23a75ee4ecfe4d09df7585e1f.
 
 ## Limitations
 
@@ -72,3 +72,14 @@ The system is an educational simulation and is not intended for real clinical us
 Both team members participated in reviewing and validating the project. Both retain responsibility for understanding and checking the submitted work.
 
 The original documentation records team review and testing. The feedback revision was implemented and tested with AI assistance; both team members must inspect and approve the actual changes and confirm the reconstructed historical prompts before submission. This appendix does not claim that team review of the revision has already occurred.
+
+## Milestone 2 — 13 December 2026
+
+**Team:** Rawnaq Maghamsi and Laian Khateeb
+**AI tool:** ChatGPT, used for coding, testing, and documentation. Model for project execution: deterministic mock by default; optional live OpenAI JSON adapter (default gpt-4o-mini), not tested against a live API.
+
+**Main instructions actually supplied:** the user requested continuing to Milestone 2 ("יללה"), supplied the instructor's Milestone 2 assignment PDF, then sent the course slide collection for alignment with lessons 4–5. The assignment asks for a StateGraph with TypedDict and reducers, conditional edges, a bounded model–tool loop, four automatic paths, real interrupt/resume, checkpoint and thread isolation, evidence, documentation, a Colab runner and explicit AI/contribution reporting.
+
+**Incorporated work:** `src/hospital_graph.py`, `src/graph_model.py`, `src/graph_demo.py`, 15 graph tests, five generated JSON evidence files, the graph Mermaid diagram, updated package pins, one revised notebook, and progress documentation. Kept the Milestone 1 implementation and contracts.
+
+**Corrections and verification:** separated the model from write permissions, checked eligibility before and after approval, enforced proposal and conversation binding, bounded retries and budget, stopped repeated read loops, ran 67 local tests and actual mock stream/checkpoint demonstrations. No real patient data, live API tests or Colab execution were used for these results. Both team members must review the generated changes, confirm tool version and contribution allocation, and rerun in Colab before submission.
