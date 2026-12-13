@@ -1,10 +1,11 @@
 {
   "mode": "mock",
+  "approval_mode": "simulated",
   "proposal": {
     "status": "waiting_for_approval",
     "tool_calls": 5,
     "proposal": {
-      "proposal_id": "c60ebf223c0e4335a1a575b413145338",
+      "proposal_id": "4685b084580f4c739d3ba021a1fde1dc",
       "patient_id": "P1",
       "source_doctor_id": "D1",
       "target_doctor_id": "D2",
@@ -111,7 +112,9 @@
       }
     },
     {
-      "approval": "c60ebf223c0e4335a1a575b413145338"
+      "approval": "4685b084580f4c739d3ba021a1fde1dc",
+      "conversation_id": "failure_demo",
+      "source": "trusted_application_simulation"
     },
     {
       "tool": "check_eligibility",

@@ -59,6 +59,11 @@ def run_comparison():
     full_size = len(json.dumps(full_context, ensure_ascii=False))
     compact_size = len(json.dumps(compact_context, ensure_ascii=False))
 
+    full_messages = len(full_context["history"])
+    compact_messages = len(compact_context.get("history", []))
+    full_decisions = len(full_context["decision_log"])
+    compact_decisions = len(compact_context["recent_decisions"])
+
     print("QUESTION:", question)
     print("\nFULL CONTEXT")
     print("Size:", full_size, "characters")
@@ -71,10 +76,10 @@ def run_comparison():
     print("Correct:", compact_answer == expected_answer)
 
     print("\nCOMPARISON")
-    print("| Context | Characters | Answer correct? |")
-    print("|---|---:|---|")
-    print(f"| Full | {full_size} | {full_answer == expected_answer} |")
-    print(f"| Compact | {compact_size} | {compact_answer == expected_answer} |")
+    print("| Context | Characters | History messages | Decision records | Answer | Correct? | Information lost |")
+    print("|---|---:|---:|---:|---|---|---|")
+    print(f"| Full | {full_size} | {full_messages} | {full_decisions} | {full_answer} | {full_answer == expected_answer} | None |")
+    print(f"| Compact | {compact_size} | {compact_messages} | {compact_decisions} | {compact_answer} | {compact_answer == expected_answer} | Initial candidate P1, original question, decision 1 |")
 
     print("\nInformation lost in compact context:")
     print("The initial transfer candidate (P1) was stored in the full history.")

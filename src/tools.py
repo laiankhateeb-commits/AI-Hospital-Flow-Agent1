@@ -1,3 +1,22 @@
+from contextlib import contextmanager
+from dataclasses import dataclass
+from src.contracts import enforce_contract
+
+
+NOTIFICATION_MESSAGE = "Your appointment has been reassigned."
+
+
+@dataclass
+class _Approval:
+    conversation_id: str
+    proposal_id: str
+    patient_id: str
+    source_doctor_id: str
+    target_doctor_id: str
+    transferred: bool = False
+    notified: bool = False
+
+
 class TemporaryToolError(Exception):
     """Raised when a tool has a temporary failure."""
     pass
@@ -70,6 +89,39 @@ class ClinicTools:
         self.temporary_failures = {}
 
         self.decision_log = []
+        self._approval = None
+
+    @contextmanager
+    def _approved_transfer(self, conversation_id, proposal_id,
+                           patient_id, source_doctor_id, target_doctor_id):
+        """Trusted application boundary; never exposed to the model."""
+        if self._approval is not None:
+            raise PermissionError("An approval is already active")
+        if not all(isinstance(v, str) and v.strip() for v in (
+            conversation_id, proposal_id, patient_id, source_doctor_id, target_doctor_id
+        )):
+            raise ValueError("Approval must identify the conversation and proposal")
+        self._approval = _Approval(conversation_id, proposal_id, patient_id,
+                                   source_doctor_id, target_doctor_id)
+        try:
+            yield
+        finally:
+            self._approval = None
+
+    def _require_transfer_approval(self, patient_id, target_doctor_id):
+        approval = self._approval
+        if (approval is None or approval.transferred
+                or approval.patient_id != patient_id
+                or approval.target_doctor_id != target_doctor_id):
+            raise PermissionError("Matching unused human approval is required")
+        return approval
+
+    def _require_notification_approval(self, patient_id, message):
+        approval = self._approval
+        if (approval is None or not approval.transferred or approval.notified
+                or approval.patient_id != patient_id or message != NOTIFICATION_MESSAGE):
+            raise PermissionError("Matching completed approved transfer is required")
+        return approval
 
     def inject_temporary_failure(self, tool_name):
         """Configure one temporary failure for testing."""
@@ -86,6 +138,7 @@ class ClinicTools:
                 f"Temporary failure in {tool_name}"
             )
 
+    @enforce_contract
     def get_clinic_state(self, clinic_id):
         self._before_tool("get_clinic_state")
 
@@ -115,6 +168,7 @@ class ClinicTools:
             "doctors": doctors_state
         }
 
+    @enforce_contract
     def estimate_load(self, doctor_id):
         self._before_tool("estimate_load")
 
@@ -135,6 +189,7 @@ class ClinicTools:
             "estimated_load_minutes": estimated_minutes
         }
 
+    @enforce_contract
     def check_eligibility(self, patient_id, target_doctor_id):
         self._before_tool("check_eligibility")
         return self._eligibility(patient_id, target_doctor_id)
@@ -167,18 +222,14 @@ class ClinicTools:
             )
         }
 
+    @enforce_contract
     def reassign_patient(
         self,
         patient_id,
-        target_doctor_id,
-        human_approval
+        target_doctor_id
     ):
+        approval = self._require_transfer_approval(patient_id, target_doctor_id)
         self._before_tool("reassign_patient")
-
-        if human_approval is not True:
-            raise PermissionError(
-                "Human approval is required"
-            )
 
         if not isinstance(patient_id, str) or patient_id not in self.patients:
             raise ValueError("Unknown patient ID")
@@ -188,7 +239,8 @@ class ClinicTools:
 
         patient = self.patients[patient_id]
 
-        if patient["appointment_changed"]:
+        if (patient["appointment_changed"]
+                or patient["doctor_id"] != approval.source_doctor_id):
             return {
                 "success": False,
                 "reason": "Appointment has changed"
@@ -227,17 +279,15 @@ class ClinicTools:
             "new_doctor_id": target_doctor_id
         }
 
+        approval.transferred = True
         self.decision_log.append(result.copy())
 
         return result
 
-    def notify_patient(self, patient_id, message, human_approval):
+    @enforce_contract
+    def notify_patient(self, patient_id, message):
+        approval = self._require_notification_approval(patient_id, message)
         self._before_tool("notify_patient")
-
-        if human_approval is not True:
-            raise PermissionError(
-                "Human approval is required"
-            )
 
         if not isinstance(patient_id, str) or patient_id not in self.patients:
             raise ValueError("Unknown patient ID")
@@ -245,6 +295,7 @@ class ClinicTools:
         if not isinstance(message, str) or not message.strip():
             raise ValueError("Message cannot be empty")
 
+        approval.notified = True
         return {
             "success": True,
             "patient_id": patient_id,

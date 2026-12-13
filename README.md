@@ -29,7 +29,8 @@ The system uses synthetic data only.
 ## Safety Rules
 
 - No real patient data is used.
-- No patient transfer occurs without human approval.
+- No patient transfer occurs without a matching application-controlled approval. Write tools do not accept a boolean approval argument.
+- All five tools enforce executable input/output contracts in `src/contracts.py`.
 - Patient eligibility must be checked before a transfer.
 - Transfers are allowed only between doctors of the same specialty.
 - Notifications are simulated and are not sent to real patients.
@@ -74,6 +75,8 @@ python -m pytest -v
 python -m src.demo
 ```
 
+The CLI prompts for approval for each proposal. For automated tests and reproducible traces, run `python -m src.demo --simulate-approval` (explicitly simulated human decisions).
+
 ## Run Context Comparison
 
 ```bash
@@ -90,6 +93,7 @@ AI-Hospital-Flow-Agent1/
 ├── src/
 │   ├── __init__.py
 │   ├── agent.py
+│   ├── contracts.py
 │   ├── context_comparison.py
 │   ├── demo.py
 │   ├── state.py
@@ -121,6 +125,6 @@ AI-Hospital-Flow-Agent1/
 
 Set `OPENAI_API_KEY` in the environment or Colab Secrets. Optionally set `OPENAI_MODEL` (default: `gpt-4o-mini`). Never commit API keys.
 
-The demo simulates manager approval after a proposal; application callers must explicitly approve the proposal ID.
+The interactive demo asks the manager to approve the exact proposal; application callers must use the trusted callback with its conversation and proposal IDs. The model receives detached data, not tool objects. For automated demos only, the explicit simulation flag substitutes for the human input. No real user authentication is implemented.
 
 The current implementation allows a maximum of ten external tool attempts per lifecycle, including retries. Each agent tool attempt has a five-second timeout on supported Unix main-thread execution. Timed-out writes are not automatically retried because their outcome may be unknown. A timeout does not roll back completed side effects.

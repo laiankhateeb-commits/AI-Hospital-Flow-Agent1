@@ -93,3 +93,12 @@ def test_context_is_snapshot():
     manager.add_history('a', {'value': 'original'})
     manager.full_context('a')['history'][0]['value'] = 'changed'
     assert manager.full_context('a')['history'][0]['value'] == 'original'
+
+
+def test_comparison_counts_and_loss(capsys):
+    from src.context_comparison import run_comparison
+    run_comparison()
+    out = capsys.readouterr().out
+    assert "| Full | 621 | 2 | 6 | P1 | True | None |" in out
+    assert "| Compact | 410 | 0 | 5 | Not available in this context | False |" in out
+    assert "decision 1" in out

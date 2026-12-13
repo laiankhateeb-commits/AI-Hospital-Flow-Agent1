@@ -6,6 +6,7 @@
 
 - **ChatGPT GPT-6 (28 November 2026):** Used for project architecture, Python tools, state management, tests, notebook development and documentation.
 - **ChatGPT GPT-6 (30 November 2026):** Used for project review, code corrections, testing, debugging and documentation.
+- **ChatGPT (13 December 2026):** Used to inspect the GitHub snapshot, implement instructor-feedback corrections locally, run tests and prepare the changes for team review before upload.
 
 ## Instructions and Incorporated Work
 
@@ -19,6 +20,25 @@ AI-assisted revisions included:
 - Context snapshots and compact context for the live adapter.
 - Prevention of non-improving mock transfers.
 - Handling of permanent errors.
+
+## Central instructions given to AI
+
+The earlier conversation transcript was not recoverable for this revision. The following November instructions are **reconstructions of the main requests from the existing project documentation and known project discussion**, not verbatim historical quotes. The team should verify them against its original conversations before submission.
+
+| Main instruction (reconstructed) | Purpose / incorporated work |
+|---|---|
+| Design an educational Hospital Flow Agent that identifies overloaded doctors and proposes transfers to a less busy doctor using synthetic data. | Project design, clinic state, load estimation and proposal selection. |
+| Check medical specialty compatibility and capacity in code, and never transfer a patient without the manager's approval. | Eligibility, capacity and approval validation; simulated notifications. |
+| Keep each conversation separate and compare full conversation context with reduced context, showing the trade-off. | State manager, context snapshots and comparison experiment. |
+| Handle temporary failures with controlled retries, stop on tool limits, and reject invalid or stale proposals. | Failure recovery, validation and execution policy. |
+| Write automated tests for each tool and workflow, run the tests and prepare a Colab notebook and execution traces. | Tests, reproducible demonstrations, and verification documentation. |
+| Explain what the decision model does versus deterministic code, the limits of the mock, and the project's safety limitations. | Model adapters, separation of planning and execution, documentation. |
+
+**13 December 2026 — actual user instruction (verbatim, Hebrew):**
+
+> בדוק את פרויקט AI-Hospital-Flow-Agent1 ב-GitHub של laiankhateeb-commits ותקן את אבן דרך 1 בהתאם לארבע הערות המרצה בשיחה. בדוק את הקוד והמסמכים, הרץ בדיקות ככל שניתן והצג את השינויים לפני העלאתם למאגר.
+
+The four feedback items were: enforce tool contracts in code; remove the human-approval tool parameter and separate authorization from model input; report message counts and lost context; document the central AI instructions. The revision used executable schemas, detached model data, a proposal-scoped authorization lifetime, new regression tests and an updated comparison. These changes are AI-assisted proposals awaiting both students' review.
 
 ## Verification
 
@@ -34,7 +54,7 @@ The team also verified:
 - Context comparison.
 - Conversation state isolation.
 
-The notebook and project documentation are available in the GitHub repository.
+The original notebook and project documentation are available in GitHub. The feedback revision was tested locally: 41 baseline tests passed and 52 revised tests passed. Both mock traces completed (8 and 9 calls); CLI rejection was also exercised. The revised notebook has not been run in Colab and the revision has not yet been uploaded.
 
 ## Limitations
 
@@ -51,4 +71,4 @@ The system is an educational simulation and is not intended for real clinical us
 
 Both team members participated in reviewing and validating the project. Both retain responsibility for understanding and checking the submitted work.
 
-AI-generated content was reviewed and tested by the team before being incorporated into the project.
+The original documentation records team review and testing. The feedback revision was implemented and tested with AI assistance; both team members must inspect and approve the actual changes and confirm the reconstructed historical prompts before submission. This appendix does not claim that team review of the revision has already occurred.

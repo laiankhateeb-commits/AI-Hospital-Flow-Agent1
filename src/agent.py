@@ -3,8 +3,11 @@
 import signal
 import threading
 from contextlib import contextmanager
+from copy import deepcopy
+from types import SimpleNamespace
 
-from src.tools import ClinicTools, TemporaryToolError
+from src.tools import ClinicTools, TemporaryToolError, NOTIFICATION_MESSAGE
+from src.contracts import CONTRACTS, validate_result
 from src.state import StateManager
 
 
@@ -216,6 +219,8 @@ class HospitalFlowAgent:
         self.model = model or MockDecisionModel()
 
     def _call(self, state, name, *args, retry=False):
+        if name not in CONTRACTS:
+            raise ValueError("Unknown public tool")
 
         for attempt in range(1 + int(retry)):
 
@@ -227,6 +232,7 @@ class HospitalFlowAgent:
             try:
                 with tool_timeout(TOOL_TIMEOUT_SECONDS):
                     result = getattr(self.tools, name)(*args)
+                    validate_result(name, result)
 
                 state.history.append({
                     "tool": name,
@@ -311,13 +317,20 @@ class HospitalFlowAgent:
             ]
 
             try:
+                # Models receive data snapshots only, never the executable tools
+                # or the trusted application approval mechanism.
+                model_data = SimpleNamespace(
+                    patients=deepcopy(self.tools.patients),
+                    doctors=deepcopy(self.tools.doctors),
+                    eligibility=deepcopy(self.tools.eligibility),
+                )
 
                 if isinstance(self.model, LiveDecisionModel):
                     decision = self.model.decide(
                         manager_request,
-                        clinic,
-                        loads,
-                        self.tools,
+                        deepcopy(clinic),
+                        deepcopy(loads),
+                        model_data,
                         context=self.state_manager.compact_context(
                             conversation_id
                         )
@@ -325,9 +338,9 @@ class HospitalFlowAgent:
                 else:
                     decision = self.model.decide(
                         manager_request,
-                        clinic,
-                        loads,
-                        self.tools
+                        deepcopy(clinic),
+                        deepcopy(loads),
+                        model_data
                     )
 
             except Exception as exc:
@@ -440,7 +453,7 @@ class HospitalFlowAgent:
     def approve_transfer(
         self, conversation_id, proposal_id, approved
     ):
-
+        """Trusted application callback after a human decision; no real authentication."""
         state = self.state_manager.get_state(
             conversation_id
         )
@@ -461,7 +474,9 @@ class HospitalFlowAgent:
         state.pending_proposal = None
 
         state.history.append({
-            "approval": proposal_id
+            "approval": proposal_id,
+            "conversation_id": conversation_id,
+            "source": "trusted_application_simulation"
         })
 
         patient, source, target = (
@@ -499,41 +514,42 @@ class HospitalFlowAgent:
                     state, "rejected"
                 )
 
-            active_tool = "reassign_patient"
+            with self.tools._approved_transfer(
+                conversation_id, proposal_id, patient, source, target
+            ):
+                active_tool = "reassign_patient"
 
-            transfer = self._call(
-                state,
-                active_tool,
-                patient,
-                target,
-                True,
-                retry=True
-            )
-
-            if not transfer["success"]:
-                return self._finish(
+                transfer = self._call(
                     state,
-                    "transfer_failed",
-                    result=transfer
+                    active_tool,
+                    patient,
+                    target,
+                    retry=True
                 )
 
-            active_tool = "notify_patient"
+                if not transfer["success"]:
+                    return self._finish(
+                        state,
+                        "transfer_failed",
+                        result=transfer
+                    )
 
-            notification = self._call(
-                state,
-                active_tool,
-                patient,
-                "Your appointment has been reassigned.",
-                True,
-                retry=True
-            )
+                active_tool = "notify_patient"
 
-            return self._finish(
-                state,
-                "completed",
-                transfer=transfer,
-                notification=notification
-            )
+                notification = self._call(
+                    state,
+                    active_tool,
+                    patient,
+                    NOTIFICATION_MESSAGE,
+                    retry=True
+                )
+
+                return self._finish(
+                    state,
+                    "completed",
+                    transfer=transfer,
+                    notification=notification
+                )
 
         except ToolTimeout:
 
