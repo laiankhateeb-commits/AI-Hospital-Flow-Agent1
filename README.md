@@ -89,7 +89,7 @@ Optional live graph (requires an API key via environment or Colab Secrets; promp
 python -m src.graph_demo --live
 ```
 
-Live API execution and clean Colab execution have not yet been verified. The locally tested Python version is 3.12. Confirm the course-specific LangGraph version before submitting.
+On 13 December 2026, the team ran the notebook in Google Colab (Python 3.13.18): 67/67 tests passed in 1.88 seconds, all four mock paths completed as expected, and thread isolation was true. Colab reported installation conflicts with unrelated preinstalled libraries; the final notebook now installs the unchanged project pins into an isolated virtual environment and checks them with pip check. The isolated runner passed all 67 tests and all four mock paths locally on Python 3.12 and 3.13, with pip check reporting no broken requirements; rerun the final notebook in Colab to confirm the conflicts no longer appear. See [Colab verification](docs/colab_verification.md). Live API execution and the course-specific LangGraph version remain unverified.
 
 ## Milestone 1 — Run the Demo
 
@@ -133,6 +133,7 @@ AI-Hospital-Flow-Agent1/
 │   ├── milestone1.md
 │   ├── milestone2.md
 │   ├── progress_report.md
+│   ├── colab_verification.md
 │   ├── graph_traces/     # five generated JSON evidence files
 │   ├── tool_contracts.md
 │   └── traces/

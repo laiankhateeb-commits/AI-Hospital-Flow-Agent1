@@ -7,7 +7,7 @@
 
 - Synthetic clinic workload estimation, same-specialty transfer recommendations, capacity/source/appointment validation, human approval and simulated notification. All five previously approved tools retained.
 - Converted sequential control flow to a LangGraph StateGraph with TypedDict, three list reducers, conditional edges, model–tool cycle, bounded attempts, clarification and approval interrupts, and InMemorySaver with separate thread IDs.
-- Four required paths have automated tests and stream traces; 67 local tests passed (52 existing, 15 new). Added a reproducible Colab runner, graph diagram and documentation.
+- Four required paths have automated tests and stream traces; 67 tests passed locally and in Colab (52 existing, 15 new; 1.88 s in Colab). All four mock paths and thread isolation also passed in Colab. Added an isolated-environment notebook revision to prevent conflicts with preinstalled Colab libraries; local runner verified, final Colab rerun pending.
 
 | Approved tool | Implementation status |
 |---|---|
@@ -23,14 +23,14 @@ Milestone 1 feedback: runtime contracts, no boolean approval argument in write t
 
 ## Updated success measure
 
-In the synthetic default scenario, maximum estimated workload falls from 60 to 40 minutes (20-minute improvement) after approval. Target: 4/4 required paths reach their expected outcomes and zero unauthorized writes in the regression tests. Observed locally: 4/4 paths, zero unauthorized writes in those tests. No clinical performance or safety claim is made.
+In the synthetic default scenario, maximum estimated workload falls from 60 to 40 minutes (20-minute improvement) after approval. Target: 4/4 required paths reach their expected outcomes and zero unauthorized writes in the regression tests. Observed locally and in Colab: 4/4 paths, zero unauthorized writes in those tests. No clinical performance or safety claim is made.
 
 ## Remaining work for lessons 6–9
 
 - Lesson 6: consider retrieval of synthetic clinic policies with verified sources; keep policy enforcement in code.
 - Lesson 7: evaluate a single agent first; add multiple agents only if role separation demonstrably improves results.
 - Evaluation: create a larger synthetic scenario set (including ambiguous requests, stale data, and malicious notes), compare mock/live outcomes, record metrics.
-- Deployment: clean Colab verification; then durable state, authenticated approval and idempotent integrations if justified. No real patient deployment in this course scope.
+- Deployment: rerun the isolated Colab setup; then durable state, authenticated approval and idempotent integrations if justified. No real patient deployment in this course scope.
 
 **Risks:** API cost/unavailability; unverified live-model decisions; ephemeral checkpoints and sequential simulation; old AI prompts not recoverable verbatim; course LangGraph version needs confirmation.
 
