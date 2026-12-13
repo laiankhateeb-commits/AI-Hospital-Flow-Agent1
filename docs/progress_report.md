@@ -36,10 +36,10 @@ In the synthetic default scenario, maximum estimated workload falls from 60 to 4
 
 ## Contribution table
 
-| Contributor | Verified activity / pending review |
+| Contributor | Contribution (team-reported) |
 |---|---|
-| Rawnaq Maghamsi | Provided instructor feedback, milestone requirements and lesson materials; requested and reviewed Milestone 1 fixes. Review Milestone 2 graph, tests and documents before submission. |
-| Laian Khateeb | Original joint development and review, initiated Colab work and managed GitHub (Milestone 1 record). Confirm Milestone 2 contribution and run the revised notebook with the team. |
+| Rawnaq Maghamsi | Collaborative project design, development, implementation, testing and documentation; provided instructor feedback, milestone requirements and course materials. |
+| Laian Khateeb | Collaborative project design, development, implementation, testing and documentation; additionally initiated Google Colab work and managed the GitHub repository. |
 | ChatGPT | Assisted with the Milestone 2 implementation, tests, generated traces and docs; see AI appendix. |
 
-Both students must verify the actual allocation of Milestone 2 work before submitting; the report does not assert unverified contributions.
+Rawnaq confirmed on 13 December 2026 that the Milestone 2 contribution allocation is the same as in Milestone 1. Both team members remain responsible for reviewing and understanding the submission and reproducing the Colab run.
