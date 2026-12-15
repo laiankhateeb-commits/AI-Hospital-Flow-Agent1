@@ -36,10 +36,12 @@ In the synthetic default scenario, maximum estimated workload falls from 60 to 4
 
 ## Contribution table
 
+## Contribution table
+
 | Contributor | Contribution (team-reported) |
 |---|---|
 | Rawnaq Maghamsi | Collaborative project design, development, implementation, testing and documentation; provided instructor feedback, milestone requirements and course materials. |
-| Laian Khateeb | Collaborative project design, development, implementation, testing and documentation; additionally initiated Google Colab work and managed the GitHub repository. |
+| Laian Khateeb | Collaborative project design, development, implementation, testing and documentation; initiated and organized the Google Colab workflow, managed the GitHub repository, executed the final Colab verification, checked the four required graph execution paths, and verified thread isolation. |
 | ChatGPT | Assisted with the Milestone 2 implementation, tests, generated traces and docs; see AI appendix. |
 
 Rawnaq confirmed on 13 December 2026 that the Milestone 2 contribution allocation is the same as in Milestone 1. Both team members remain responsible for reviewing and understanding the submission and reproducing the Colab run.
