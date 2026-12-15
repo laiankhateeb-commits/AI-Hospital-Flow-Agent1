@@ -68,6 +68,14 @@ Open the project notebook in Google Colab:
 
 [Open in Colab](https://colab.research.google.com/github/laiankhateeb-commits/AI-Hospital-Flow-Agent1/blob/main/notebooks/hospital_flow_demo1.ipynb)
 
+## Team Contributions
+
+**Laian Khateeb:** Contributed to project design, development, implementation, and testing. Initiated and organized the Google Colab workflow, managed the GitHub repository, executed the final notebook verification, and verified the four graph execution paths and conversation thread isolation.
+
+**Rawnaq Maghamsi:** Collaborated on project design, development, implementation, testing, and documentation, and contributed instructor feedback and course requirements.
+
+Both team members collaborated throughout the project and are responsible for understanding and reviewing the final implementation.
+
 ## Run Tests
 
 ```bash
@@ -89,7 +97,7 @@ Optional live graph (requires an API key via environment or Colab Secrets; promp
 python -m src.graph_demo --live
 ```
 
-On 13 December 2026, the team ran the notebook in Google Colab (Python 3.13.18): 67/67 tests passed in 1.88 seconds, all four mock paths completed as expected, and thread isolation was true. Colab reported installation conflicts with unrelated preinstalled libraries; the final notebook now installs the unchanged project pins into an isolated virtual environment and checks them with pip check. The isolated runner passed all 67 tests and all four mock paths locally on Python 3.12 and 3.13, with pip check reporting no broken requirements; rerun the final notebook in Colab to confirm the conflicts no longer appear. See [Colab verification](docs/colab_verification.md). Live API execution and the course-specific LangGraph version remain unverified.
+On 13 December 2026, the team ran the notebook in Google Colab (Python 3.13.18): 67/67 tests passed in 1.88 seconds. On 15 December 2026, the final isolated notebook was executed successfully. The dependency setup, graph demo, and four mock execution paths completed without errors: success (8 steps), missing information (8 steps), temporary failure (9 steps), and budget exhaustion (stopped_budget after 2 steps). Thread isolation was confirmed as true. No API key was configured, so the optional live model was skipped. The final isolated runner also passed all 67 tests locally on Python 3.12 and 3.13, with pip check reporting no broken requirements. See [Colab verification](docs/colab_verification.md). Live API execution and the course-specific LangGraph version remain unverified.
 
 ## Milestone 1 — Run the Demo
 
